@@ -37,10 +37,6 @@
           startAt = "daily";
         };
       };
-      discrawl = {
-        sopsFile = ../../../modules/features/productivity/discrawl/secrets.yaml;
-        systemd.enable = true;
-      };
     };
     systemd.user.services.oci-retry = {
       Unit = {

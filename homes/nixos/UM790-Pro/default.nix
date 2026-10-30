@@ -26,13 +26,19 @@
       dest = lib.mkForce "${config.home-manager.users.${username}.programs.claude-code.configDir}/skills";
       structure = lib.mkForce "link";
     };
-    my.programs.course-cli.enable = true;
-    my.programs.dsh.web = {
-      enable = true;
-      autoAuth = true;
-      host = "100.91.91.87";
-      publicUrl = "https://dsh.home.yutakobayashi.com/";
-      trustedHosts = [ "dsh.home.yutakobayashi.com" ];
+    my.programs = {
+      course-cli.enable = true;
+      discrawl = {
+        sopsFile = ../../../modules/features/productivity/discrawl/secrets.yaml;
+        systemd.enable = true;
+      };
+      dsh.web = {
+        enable = true;
+        autoAuth = true;
+        host = "100.91.91.87";
+        publicUrl = "https://dsh.home.yutakobayashi.com/";
+        trustedHosts = [ "dsh.home.yutakobayashi.com" ];
+      };
     };
     services.codex-limit-auto-reset = {
       enable = true;

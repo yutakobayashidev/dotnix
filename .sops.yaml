@@ -140,6 +140,7 @@ creation_rules:
   - path_regex: modules/features/productivity/discrawl/secrets\.yaml$
     key_groups:
       - age:
+          - *um790
           - *b450m
   - path_regex: systems/nixos/services/niks3/secrets\.yaml$
     key_groups:
