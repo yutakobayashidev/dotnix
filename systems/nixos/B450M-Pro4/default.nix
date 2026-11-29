@@ -41,6 +41,7 @@
     ../services/twitter-lite
     ../services/dsh-web
     ../services/opencode-web
+    ../services/t3code-web
     ../services/s3s
     ../services/aivisspeech
     ../services/voicevox
@@ -121,11 +122,6 @@
 
   # USB Wi-Fi may need several authentication attempts after a cold boot.
   systemd.network.wait-online.timeout = 300;
-
-  sops.secrets.wifi = {
-    owner = "wpa_supplicant";
-    group = "wpa_supplicant";
-  };
 
   # Loki throttles WAL writes when its filesystem exceeds 90% usage.
   services.loki.dataDir = "/srv/bulk/loki";
@@ -241,12 +237,15 @@
 
   virtualisation.docker.enable = true;
 
-  sops.secrets.restic-r2-credentials.sopsFile = ../../../secrets/restic-backup-B450M-Pro4.yaml;
-  sops.secrets.livesync-backup-settings.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
-  sops.secrets.livesync-backup-password.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
-
-  sops.secrets.cloudflared-tunnel = {
-    sopsFile = ./secrets.yaml;
+  sops.secrets = {
+    wifi = {
+      owner = "wpa_supplicant";
+      group = "wpa_supplicant";
+    };
+    restic-r2-credentials.sopsFile = ../../../secrets/restic-backup-B450M-Pro4.yaml;
+    livesync-backup-settings.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
+    livesync-backup-password.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
+    cloudflared-tunnel.sopsFile = ./secrets.yaml;
   };
 
   my.devices.nvidia.enable = true;

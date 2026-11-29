@@ -16,6 +16,7 @@
       ./beeper.nix
       ./dsh.nix
       ./opencode.nix
+      ./t3code.nix
       ./herdr-symphony
     ];
     # Use the same directory as Symphony's Claude worker. Recursive Home
