@@ -2054,11 +2054,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795095760,
-        "narHash": "sha256-1FrRpSKH3wDrNEbKd+LdLkeehi/Y7vGQpZVyopc/42o=",
+        "lastModified": 1795672537,
+        "narHash": "sha256-ciYWREGfY64ZbECbJgL1NdE8gaaTzmziWSQLp3Aj55Y=",
         "owner": "yutakobayashidev",
         "repo": "noren",
-        "rev": "df89bacdb77aa8f82f9aa42bb542b99c1bf42d34",
+        "rev": "1e893592bd8418bb6a7c1a2bc0966a42df57a01f",
         "type": "github"
       },
       "original": {
