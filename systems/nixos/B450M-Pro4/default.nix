@@ -41,6 +41,7 @@
     ../services/twitter-lite
     ../services/dsh-web
     ../services/opencode-web
+    ../services/t3code-web
     ../services/s3s
     ../services/aivisspeech
     ../services/voicevox
