@@ -140,7 +140,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-packages = {
-      url = "github:yutakobayashidev/nur-packages/46fe04ef2d7adf7368c3c73e7d22afc88ce6a804";
+      url = "github:yutakobayashidev/nur-packages/2208b4d2f18b25e888598c4b43d4d25017aba3cd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     openai-secure-tunnel-nix = {

@@ -425,6 +425,7 @@ _:
       config = lib.mkIf cfg.enable {
         programs.opencode = {
           enable = true;
+          enableMcpIntegration = true;
           package = pkgs.llm-agents.opencode2;
           settings = opencodeConfig;
         };

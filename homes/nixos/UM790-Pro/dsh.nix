@@ -59,6 +59,7 @@ in
       # Codex is owned by codexSubscription; avoid duplicate adapter registration.
       # Keep OpenCode's native catalog and session-header handling.
       opencode-go = { };
+      mistral.apiKeyEnv = "MISTRAL_API_KEY";
     };
 
   };
@@ -68,9 +69,15 @@ in
       sopsFile = ../../../systems/nixos/services/litellm/secrets.yaml;
       key = "litellm/opencode-go-key";
     };
+    # Mistral Studio key issued 2026-11-29 (JST) with a 90-day lifetime, expected expiry 2027-02-27.
+    secrets.dsh-mistral-api-key = {
+      sopsFile = ../../../secrets/dsh-web.yaml;
+      key = "mistral-api-key";
+    };
     templates."dsh-web.env" = {
       content = ''
         OPENCODE_API_KEY=${config.sops.placeholder.dsh-opencode-go-key}
+        MISTRAL_API_KEY=${config.sops.placeholder.dsh-mistral-api-key}
       '';
       mode = "0400";
     };

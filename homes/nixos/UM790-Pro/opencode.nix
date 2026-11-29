@@ -25,6 +25,7 @@
     templates."opencode-web.env" = {
       content = ''
         OPENCODE_PASSWORD=${config.sops.placeholder.opencode-web-password}
+        MISTRAL_API_KEY=${config.sops.placeholder.dsh-mistral-api-key}
       '';
       mode = "0400";
     };
