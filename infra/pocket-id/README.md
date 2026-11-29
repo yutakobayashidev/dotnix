@@ -1,8 +1,8 @@
 # Pocket ID clients
 
 This root manages the Grafana, linkding, Immich, moe, Gitea, Nextcloud, Ori,
-Ori ChatGPT, Ori Muse, Ori Hermes, and Noren OIDC clients. Application-side configuration lives
-in the corresponding
+Ori ChatGPT, Ori Muse, Ori Hermes, Noren, and LiveSync Workers OIDC clients.
+Application-side configuration for NixOS services lives in the corresponding
 `systems/nixos/services/` modules. LiteLLM and n8n are intentionally excluded.
 
 The existing `Infra: Approved OpenTofu deploy` workflow accepts `pocket-id` as
@@ -24,8 +24,9 @@ Required repository secrets:
 
 - `POCKETID_API_TOKEN`: the API credential configured in Pocket ID.
 - `POCKETID_CLIENT_SECRETS`: a JSON object with the keys `grafana`, `linkding`,
-  `immich`, `moe`, `gitea`, `nextcloud`, `ori`, `ori-chatgpt`, `ori-muse`, and `ori-hermes`.
-  Values must match the application secrets managed by SOPS.
+  `immich`, `moe`, `gitea`, `nextcloud`, `ori`, `ori-chatgpt`, `ori-muse`,
+  `ori-hermes`, and `livesync-workers`. Values must match the corresponding
+  application secrets (SOPS for NixOS services, a Worker secret for LiveSync Workers).
 - Existing `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`,
   `STATE_ENCRYPTION_PASSPHRASE`, and `TS_AUTHKEY` infrastructure credentials.
 
@@ -53,8 +54,25 @@ Noren uses a public PKCE client with an exact HTTPS redirect URI. Its NixOS
 service restricts access to the owner subject before exposing the shared relay.
 
 Client secret changes must be applied to Pocket ID and the application's
-SOPS secret together; changing only one side prevents login. Local login
+secret together; changing only one side prevents login. Local login
 remains available in the application configurations during migration.
+
+### LiveSync Workers
+
+The confidential `livesync-workers` client uses PKCE and the exact callback
+`https://livesync-workers.yutakobayashi.workers.dev/login/callback`. It is
+independent of any Cloudflare Access client. Its secret is managed under
+`client-secrets.livesync-workers` in `secrets/pocket-id-oidc.yaml`. Keep that
+value in sync with the matching key in `POCKETID_CLIENT_SECRETS` and the
+Worker's `ADMIN_OIDC_CLIENT_SECRET`.
+
+Apply the Pocket ID client before enabling OIDC in the Worker. Set
+`ADMIN_OIDC_ISSUER=https://id.yutakobayashi.com`,
+`ADMIN_OIDC_CLIENT_ID=livesync-workers`, `ADMIN_OIDC_CALLBACK_URL` to the
+callback above, and `ADMIN_OIDC_SUBJECT` to the owner's Pocket ID user ID.
+Set all Worker values together: an incomplete OIDC configuration does not fall
+back to password login. The Worker checks the owner subject before granting
+admin access. Obsidian sync credentials and existing MCP grants are unchanged.
 
 ## Ori MCP API access
 
