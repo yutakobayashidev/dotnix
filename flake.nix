@@ -143,6 +143,10 @@
       url = "github:yutakobayashidev/nur-packages/2208b4d2f18b25e888598c4b43d4d25017aba3cd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    wayluse = {
+      url = "github:nakasyou/wayluse";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     openai-secure-tunnel-nix = {
       url = "github:nakasyou/openai-secure-tunnel-nix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -14,6 +14,10 @@
     inherit (inputs.rustowl-flake.packages.${final.stdenv.hostPlatform.system}) rustowl rustowl-nvim;
   };
 
+  wayluse = final: _prev: {
+    wayluse = inputs.wayluse.packages.${final.stdenv.hostPlatform.system}.default;
+  };
+
   stable = _final: prev: {
     stable = import inputs.nixpkgs-stable {
       inherit (prev.stdenv.hostPlatform) system;

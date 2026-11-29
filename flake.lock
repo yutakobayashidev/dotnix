@@ -2341,6 +2341,7 @@
         "twitter-lite": "twitter-lite",
         "version-lsp": "version-lsp",
         "vicinae-extensions": "vicinae-extensions",
+        "wayluse": "wayluse",
         "webhashtag-rust-server": "webhashtag-rust-server"
       }
     },
@@ -2964,6 +2965,26 @@
       "original": {
         "owner": "vicinaehq",
         "repo": "extensions",
+        "type": "github"
+      }
+    },
+    "wayluse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795953359,
+        "narHash": "sha256-QSsE64pxfji3drccfPqYdq57XtxZdelVYgJqiHGB1Mo=",
+        "owner": "nakasyou",
+        "repo": "wayluse",
+        "rev": "c2cd932eeb736471c3ebc0a3150bc8a47865d076",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nakasyou",
+        "repo": "wayluse",
         "type": "github"
       }
     },

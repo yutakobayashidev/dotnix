@@ -13,7 +13,6 @@ import ../../lib/mkProfile.nix { inherit lib; } {
     { lib, pkgs, ... }:
     {
       my.programs = {
-        agent-desktop.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
         chatgpt.enable = lib.mkDefault true;
         claude-desktop.enable = lib.mkDefault true;
         grok-bot.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
@@ -21,6 +20,7 @@ import ../../lib/mkProfile.nix { inherit lib; } {
         herdr-app.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
         hermes-desktop.enable = lib.mkDefault true;
         t3code-desktop.enable = lib.mkDefault true;
+        wayluse.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
       };
 
       home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux (
