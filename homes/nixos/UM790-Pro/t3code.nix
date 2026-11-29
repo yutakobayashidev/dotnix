@@ -5,6 +5,17 @@
   ...
 }:
 
+let
+  cfg = config.programs.t3code;
+  # Outside T3's own service launcher, `t3 serve` prints a one-time
+  # administrative pairing token, URL and QR code on stdout. Keep them out of
+  # the journal; pair with `t3 pair` instead. `exec` keeps t3 as MainPID.
+  serve = pkgs.writeShellScript "t3code-serve" ''
+    exec ${lib.getExe' cfg.package "t3"} serve ${lib.escapeShellArgs cfg.server.extraArgs} \
+      > >(${lib.getExe pkgs.gnugrep} --line-buffered -a -v -E \
+        '^(Token|Pairing URL|App link):|#token=|▀|▄|█')
+  '';
+in
 {
   # Headless T3 Code server; B450M-Pro4 terminates TLS for the tailnet.
   programs.t3code = {
@@ -22,6 +33,7 @@
   };
 
   systemd.user.services.t3code.Service = {
+    ExecStart = lib.mkForce "${serve}";
     WorkingDirectory = config.home.homeDirectory;
     UnsetEnvironment = [
       "DISPLAY"
