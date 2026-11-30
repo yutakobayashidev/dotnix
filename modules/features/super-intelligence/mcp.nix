@@ -40,6 +40,8 @@ _:
           enable = true;
 
           servers = {
+            beeper.url = "https://um790-pro.tail29d068.ts.net:8443/v0/mcp";
+
             deepwiki = {
               url = "https://mcp.deepwiki.com/mcp";
             };

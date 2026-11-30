@@ -13,6 +13,7 @@
     (modulesPath + "/installer/scan/not-detected.nix")
     ./experimental-router.nix
     ./atuin-mcp.nix
+    ./beeper-mcp.nix
     ./local-mcp.nix
     ./tinyproxy.nix
     ./codex-limit-auto-reset.nix

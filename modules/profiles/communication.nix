@@ -75,9 +75,5 @@ import ../../lib/mkProfile.nix { inherit lib; } {
           };
         };
       };
-
-      programs.mcp.servers = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-        beeper.url = "http://localhost:23373/v0/mcp";
-      };
     };
 }
