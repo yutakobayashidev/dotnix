@@ -11,8 +11,6 @@
 - [systems/M2-MacBook-Air.md](systems/M2-MacBook-Air.md) - nix-darwin installation guide for macOS
 - [systems/Galaxy-S23FE.md](systems/Galaxy-S23FE.md) - nix-on-droid installation guide for Android
 
-- [grok-bot.md](grok-bot.md) - Standalone Home Manager on the Grok Bot cloud VM
-
 ### Operations
 
 - [tailnet-lock.md](tailnet-lock.md) - Tailnet Lock rollout, CI credentials and recovery

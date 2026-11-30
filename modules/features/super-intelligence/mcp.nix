@@ -24,12 +24,6 @@ _:
       options.my.programs.mcp = {
         enable = lib.mkEnableOption "Model Context Protocol Servers";
 
-        beeper.enable = lib.mkOption {
-          type = lib.types.bool;
-          default = true;
-          description = "Register the shared Beeper MCP endpoint on the tailnet.";
-        };
-
         grafana.sopsFile = lib.mkOption {
           type = lib.types.nullOr lib.types.path;
           default = null;
@@ -47,62 +41,56 @@ _:
           mcp = {
             enable = true;
 
-            servers =
-              lib.optionalAttrs cfg.beeper.enable {
-                beeper.url = beeperUrl;
-              }
-              // {
-                deepwiki = {
-                  url = "https://mcp.deepwiki.com/mcp";
-                };
+            servers = {
+              beeper.url = beeperUrl;
 
-                # Obsidian vault "garden" served by yutakobayashidev/livesync-workers; clients sign in with OAuth.
-                garden = {
-                  url = "https://livesync-workers.yutakobayashi.workers.dev/mcp";
-                };
-
-                atuin = {
-                  command = lib.getExe pkgs.atuin;
-                  args = [ "mcp" ];
-                };
-
-                clinicaltrials = {
-                  command = lib.getExe pkgs.clinicaltrialsgov-mcp-server;
-                  env = stdioEnv;
-                };
-                crossref = {
-                  command = lib.getExe pkgs.crossref-mcp-server;
-                  env = stdioEnv;
-                };
-                openalex = {
-                  command = lib.getExe pkgs.openalex-mcp-server;
-                  env = stdioEnv;
-                };
-                pubmed = {
-                  command = lib.getExe pkgs.pubmed-mcp-server;
-                  env = stdioEnv // unpaywallEnv;
-                };
-                semantic-scholar.command = lib.getExe pkgs.semanticscholar-mcp;
-                unpaywall = {
-                  command = lib.getExe pkgs.unpaywall-mcp;
-                  env = unpaywallEnv;
-                };
+              deepwiki = {
+                url = "https://mcp.deepwiki.com/mcp";
               };
+
+              # Obsidian vault "garden" served by yutakobayashidev/livesync-workers; clients sign in with OAuth.
+              garden = {
+                url = "https://livesync-workers.yutakobayashi.workers.dev/mcp";
+              };
+
+              atuin = {
+                command = lib.getExe pkgs.atuin;
+                args = [ "mcp" ];
+              };
+
+              clinicaltrials = {
+                command = lib.getExe pkgs.clinicaltrialsgov-mcp-server;
+                env = stdioEnv;
+              };
+              crossref = {
+                command = lib.getExe pkgs.crossref-mcp-server;
+                env = stdioEnv;
+              };
+              openalex = {
+                command = lib.getExe pkgs.openalex-mcp-server;
+                env = stdioEnv;
+              };
+              pubmed = {
+                command = lib.getExe pkgs.pubmed-mcp-server;
+                env = stdioEnv // unpaywallEnv;
+              };
+              semantic-scholar.command = lib.getExe pkgs.semanticscholar-mcp;
+              unpaywall = {
+                command = lib.getExe pkgs.unpaywall-mcp;
+                env = unpaywallEnv;
+              };
+            };
           };
 
-          codex.settings.mcp_servers.beeper =
-            lib.mkIf (cfg.beeper.enable && config.programs.codex.enableMcpIntegration)
-              {
-                url = beeperUrl;
-                bearer_token_env_var = "BEEPER_ACCESS_TOKEN";
-              };
+          codex.settings.mcp_servers.beeper = lib.mkIf config.programs.codex.enableMcpIntegration {
+            url = beeperUrl;
+            bearer_token_env_var = "BEEPER_ACCESS_TOKEN";
+          };
 
-          claude-code.mcpServers.beeper =
-            lib.mkIf (cfg.beeper.enable && config.programs.claude-code.enableMcpIntegration)
-              {
-                url = beeperUrl;
-                headers.Authorization = "Bearer \${BEEPER_ACCESS_TOKEN}";
-              };
+          claude-code.mcpServers.beeper = lib.mkIf config.programs.claude-code.enableMcpIntegration {
+            url = beeperUrl;
+            headers.Authorization = "Bearer \${BEEPER_ACCESS_TOKEN}";
+          };
         };
 
         mcp-servers = {

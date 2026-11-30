@@ -15,7 +15,6 @@ import ../../lib/mkProfile.nix { inherit lib; } {
       my.programs = {
         chatgpt.enable = lib.mkDefault true;
         claude-desktop.enable = lib.mkDefault true;
-        grok-bot.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
         handy.enable = lib.mkDefault true;
         herdr-app.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isLinux;
         hermes-desktop.enable = lib.mkDefault true;

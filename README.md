@@ -1,7 +1,7 @@
 # dotnix
 
 Personal NixOS, macOS (nix-darwin), and Android (nix-on-droid) configurations,
-with Home Manager for user environments, including the standalone Grok Bot cloud VM.
+with Home Manager for user environments.
 
 ## Usage
 
@@ -41,7 +41,6 @@ For initial setup, see the [installation guides](docs/README.md#system-installat
 - [RSSHub and the DISTANCE MEDIA feed](docs/rsshub.md)
 - [Pocket ID via Cloudflare Tunnel and declarative application SSO](docs/pocket-id.md)
 - [moe: net pics and gallery-dl Immich on HDD](docs/moe.md)
-- [Grok Bot VM environment](docs/grok-bot.md)
 - [Agent skills](docs/agent-skills.md)
 - [Wayluse](docs/wayluse.md)
 - [Hermes Quantified Self wiki share](docs/hermes-qs-wiki.md)

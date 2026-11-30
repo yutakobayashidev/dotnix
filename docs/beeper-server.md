@@ -48,7 +48,7 @@ process health, after updating it.
 The shared MCP module points `beeper` at
 `https://um790-pro.tail29d068.ts.net/v0/mcp`. On UM790-Pro, Tailscale Serve
 proxies that route to the loopback Beeper Server. Keep it tailnet-only (do not
-use Funnel). Grok Bot does not register this endpoint.
+use Funnel).
 
 The endpoint requires a Beeper bearer token. Configure the token at runtime in
 your MCP client; the shared URL does not supply credentials. For example, Codex
