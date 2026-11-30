@@ -66,6 +66,11 @@ _:
           )
         else
           "none";
+      goProfile = (pkgs.formats.toml { }).generate "go.config.toml" {
+        model = "deepseek-v4.1-flash";
+        model_provider = "opencode-go";
+        model_reasoning_effort = "xhigh";
+      };
       settings = {
         approval_policy = "on-request";
         approvals_reviewer = "auto_review";
@@ -76,6 +81,13 @@ _:
         suppress_unstable_features_warning = true;
         web_search = "live";
         oss_provider = "lmstudio";
+
+        model_providers.opencode-go = {
+          name = "OpenCode Go";
+          base_url = "https://opencode.ai/inference/go/openai/v1";
+          env_key = "OPENCODE_API_KEY";
+          wire_api = "responses";
+        };
 
         apps."asdk_app_6a60662bf1888191a2da3c0b2f811534".enabled = false;
 
@@ -231,6 +243,7 @@ _:
           );
 
           file = {
+            ".codex/go.config.toml".source = goProfile;
             "${codexConfigDir}/rules".source = config.lib.file.mkOutOfStoreSymlink "${codexDotfilesDir}/rules";
             "${codexConfigDir}/AGENTS.md".source =
               config.lib.file.mkOutOfStoreSymlink "${codexDotfilesDir}/AGENTS.md";
