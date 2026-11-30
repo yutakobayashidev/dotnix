@@ -217,6 +217,8 @@ _:
         };
 
         home = {
+          sessionVariables.CODEX_MCP_NODE_PATH = lib.getExe pkgs.nodejs_24;
+
           packages = [
             pkgs.llm-agents.codex-auth
           ]
