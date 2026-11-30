@@ -58,6 +58,13 @@ _:
         };
 
       sharedMcpServers = lib.mapAttrsToList toVibeServer config.programs.mcp.servers;
+
+      settingsFile = (pkgs.formats.toml { }).generate "config.toml" (
+        vibeSettings
+        // lib.optionalAttrs (config.programs.mcp.enable && sharedMcpServers != [ ]) {
+          mcp_servers = sharedMcpServers;
+        }
+      );
     in
     {
       options.my.programs.mistral-vibe.enable = lib.mkEnableOption "Mistral Vibe CLI";
@@ -65,17 +72,20 @@ _:
       config = lib.mkIf cfg.enable {
         home.packages = [ pkgs.llm-agents.mistral-vibe ];
 
-        # Override the upstream home.file to make the config mutable so Vibe
-        # CLI can write runtime changes (e.g., default_approval_policy via /config).
-        home.file.".vibe/config.toml" = {
-          source = (pkgs.formats.toml { }).generate "config.toml" (
-            vibeSettings
-            // lib.optionalAttrs (config.programs.mcp.enable && sharedMcpServers != [ ]) {
-              mcp_servers = sharedMcpServers;
-            }
-          );
-          mutable = true;
-        };
+        # Vibe CLI owns ~/.vibe/config.toml at runtime, so activation merges the
+        # declared settings into the existing file instead of linking to the
+        # Nix store. Runtime changes (e.g., default_approval_policy via /config)
+        # persist between activations; declared keys are re-applied on switch.
+        home.activation.mistralVibeMutableSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+          lib.hm.generators.mkImpureConfigMerger {
+            inherit pkgs;
+            format = "toml";
+            empty = "{}";
+            jqOperation = "$dynamic * $static";
+            path = "${config.home.homeDirectory}/.vibe/config.toml";
+            staticSettings = settingsFile;
+          }
+        );
       };
     };
 }
