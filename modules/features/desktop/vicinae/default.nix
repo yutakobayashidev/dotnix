@@ -41,6 +41,13 @@
         apiVersion = "1.76.1";
         cliHash = "sha256-HQvbqCgGzBxuu+BcbhGHUGYi2e5CkhYhu2i86mZwysw=";
       };
+      github = mkLinuxRayCastExtension {
+        name = "github";
+        rev = "00ddc630b0c8ba7e3136fff1ad5b200796a6ef65";
+        hash = "sha256-j3Hsd+qgieVQicQlNau3zU16t0u/ALSZFWWCbKdeEdM=";
+        apiVersion = "1.76.1";
+        cliHash = "sha256-HQvbqCgGzBxuu+BcbhGHUGYi2e5CkhYhu2i86mZwysw=";
+      };
     in
     {
       options.my.programs.vicinae.enable = lib.mkEnableOption "Vicinae application launcher";
@@ -77,6 +84,7 @@
             port-killer
             homeAssistant
             searchMdn
+            github
             (inputs.vicinae-extensions.inputs.vicinae.lib.${system}.mkVicinaeExtension (finalAttrs: {
               pname = "ai-sessions";
               version = "0-unstable-2026-10-13";
