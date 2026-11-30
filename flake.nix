@@ -140,7 +140,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-packages = {
-      url = "github:yutakobayashidev/nur-packages/15987446940855e1b00c5a5d9ecd2511dbe32d16";
+      url = "github:yutakobayashidev/nur-packages/558f850e5ecd58728ac21ded83d842d8d94b5b6d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     wayluse = {
