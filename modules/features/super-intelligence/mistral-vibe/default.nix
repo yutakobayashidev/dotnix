@@ -11,6 +11,14 @@ _:
     let
       cfg = config.my.programs.mistral-vibe;
 
+      # Vibe-owned ~/.vibe/config.toml defaults, kept module-internal like the
+      # other agent modules. Home Manager owns the file, so preferences that
+      # used to be set at runtime live here.
+      vibeSettings = {
+        theme = "tokyo-night";
+        tools.connector_web_search_open_url.permission = "always";
+      };
+
       # Convert a programs.mcp.servers entry into Vibe's [[mcp_servers]] shape:
       # an array element tagged with `transport` and `name`.
       toVibeServer =
@@ -47,24 +55,7 @@ _:
       sharedMcpServers = lib.mapAttrsToList toVibeServer config.programs.mcp.servers;
     in
     {
-      options.my.programs.mistral-vibe = {
-        enable = lib.mkEnableOption "Mistral Vibe CLI";
-
-        settings = lib.mkOption {
-          type = lib.types.attrsOf lib.types.anything;
-          default = { };
-          description = ''
-            Extra ~/.vibe/config.toml settings. `mcp_servers` declared here are
-            appended after the servers merged from `programs.mcp.servers`.
-          '';
-          example = lib.literalExpression ''
-            {
-              theme = "tokyo-night";
-              tools.connector_web_search_open_url.permission = "always";
-            }
-          '';
-        };
-      };
+      options.my.programs.mistral-vibe.enable = lib.mkEnableOption "Mistral Vibe CLI";
 
       config = lib.mkIf cfg.enable {
         home.packages = [ pkgs.llm-agents.mistral-vibe ];
@@ -73,9 +64,9 @@ _:
           enable = true;
           package = pkgs.llm-agents.mistral-vibe;
           settings =
-            cfg.settings
+            vibeSettings
             // lib.optionalAttrs (config.programs.mcp.enable && sharedMcpServers != [ ]) {
-              mcp_servers = sharedMcpServers ++ (cfg.settings.mcp_servers or [ ]);
+              mcp_servers = sharedMcpServers;
             };
         };
       };

@@ -34,15 +34,7 @@ import ../../lib/mkProfile.nix { inherit lib; } {
         gh.enable = lib.mkDefault true;
         lazydsh.enable = lib.mkDefault true;
         markitdown.enable = lib.mkDefault true;
-        mistral-vibe = {
-          enable = lib.mkDefault true;
-          # ~/.vibe/config.toml is managed via programs.mistral-vibe.settings,
-          # so runtime preferences live here.
-          settings = lib.mkDefault {
-            theme = "tokyo-night";
-            tools.connector_web_search_open_url.permission = "always";
-          };
-        };
+        mistral-vibe.enable = lib.mkDefault true;
         omp.enable = lib.mkDefault true;
         opencode.enable = lib.mkDefault true;
         oracle.enable = lib.mkDefault true;
