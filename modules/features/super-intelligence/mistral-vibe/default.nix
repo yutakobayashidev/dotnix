@@ -16,6 +16,7 @@ _:
       # used to be set at runtime live here.
       vibeSettings = {
         theme = "tokyo-night";
+        default_approval_policy = "smart-approve";
         tools.connector_web_search_open_url.permission = "always";
       };
 
@@ -33,12 +34,16 @@ _:
               "type"
             ];
             extraTransforms = [
-              (s: s // lib.optionalAttrs (s.headers or { } != { }) {
-                auth = {
-                  type = "static";
-                  inherit (s) headers;
-                };
-              })
+              (
+                s:
+                s
+                // lib.optionalAttrs (s.headers or { } != { }) {
+                  auth = {
+                    type = "static";
+                    inherit (s) headers;
+                  };
+                }
+              )
               (lib.hm.mcp.wrapEnvFilesCommand { inherit pkgs name; })
             ];
           };
@@ -60,14 +65,16 @@ _:
       config = lib.mkIf cfg.enable {
         home.packages = [ pkgs.llm-agents.mistral-vibe ];
 
-        programs.mistral-vibe = {
-          enable = true;
-          package = pkgs.llm-agents.mistral-vibe;
-          settings =
+        # Override the upstream home.file to make the config mutable so Vibe
+        # CLI can write runtime changes (e.g., default_approval_policy via /config).
+        home.file.".vibe/config.toml" = {
+          source = (pkgs.formats.toml { }).generate "config.toml" (
             vibeSettings
             // lib.optionalAttrs (config.programs.mcp.enable && sharedMcpServers != [ ]) {
               mcp_servers = sharedMcpServers;
-            };
+            }
+          );
+          mutable = true;
         };
       };
     };
