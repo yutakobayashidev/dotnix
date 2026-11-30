@@ -84,7 +84,7 @@ systemctl --user stop herdr-symphony
 
 Stopping Symphony stops polling; Herdr Core agents already started can continue. Inspect and stop those separately if needed. Runtime credentials changed in EnvironmentFiles require a service restart.
 
-The package is maintained in [NUR PR #21](https://github.com/yutakobayashidev/nur-packages/pull/21); dotnix pins its published commit. After merging, the input URL can return to the default branch and the lock can be updated.
+The package is maintained in [yutakobayashidev/nur-packages](https://github.com/yutakobayashidev/nur-packages) on `main` (merged via NUR PR #23); dotnix tracks the default branch and pins revisions through `flake.lock`.
 
 Initial installation applies only the generated unit and workflow rather than switching unrelated pending system changes. A `service-closure` GC root in the state directory protects this initial closure. Subsequent Home Manager activation can manage the same paths.
 

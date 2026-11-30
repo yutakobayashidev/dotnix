@@ -9,7 +9,7 @@ and systemd service, not the CLI installer.
 ## Initial deployment
 
 The dotnix lock file pins nur-packages with the `beeper-server` package
-(nightly `4.3.149`). For local package changes, test with
+(nightly `4.3.373`). For local package changes, test with
 `--override-input nur-packages path:../nur-packages` before publishing.
 UM790's user must have linger enabled for operation without a GUI login.
 
