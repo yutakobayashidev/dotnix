@@ -11,7 +11,6 @@ _:
     }:
     let
       cfg = config.my.programs.mcp;
-      beeperUrl = "https://um790-pro.tail29d068.ts.net/v0/mcp";
       unpaywallEnv.UNPAYWALL_EMAIL = "hi@yutakobayashi.com";
       stdioEnv = {
         MCP_LOG_LEVEL = "info";
@@ -37,59 +36,47 @@ _:
           grafana-mcp-token.sopsFile = cfg.grafana.sopsFile;
         };
 
-        programs = {
-          mcp = {
-            enable = true;
+        programs.mcp = {
+          enable = true;
 
-            servers = {
-              beeper.url = beeperUrl;
+          servers = {
+            beeper.url = "https://um790-pro.tail29d068.ts.net:8443/v0/mcp";
 
-              deepwiki = {
-                url = "https://mcp.deepwiki.com/mcp";
-              };
-
-              # Obsidian vault "garden" served by yutakobayashidev/livesync-workers; clients sign in with OAuth.
-              garden = {
-                url = "https://livesync-workers.yutakobayashi.workers.dev/mcp";
-              };
-
-              atuin = {
-                command = lib.getExe pkgs.atuin;
-                args = [ "mcp" ];
-              };
-
-              clinicaltrials = {
-                command = lib.getExe pkgs.clinicaltrialsgov-mcp-server;
-                env = stdioEnv;
-              };
-              crossref = {
-                command = lib.getExe pkgs.crossref-mcp-server;
-                env = stdioEnv;
-              };
-              openalex = {
-                command = lib.getExe pkgs.openalex-mcp-server;
-                env = stdioEnv;
-              };
-              pubmed = {
-                command = lib.getExe pkgs.pubmed-mcp-server;
-                env = stdioEnv // unpaywallEnv;
-              };
-              semantic-scholar.command = lib.getExe pkgs.semanticscholar-mcp;
-              unpaywall = {
-                command = lib.getExe pkgs.unpaywall-mcp;
-                env = unpaywallEnv;
-              };
+            deepwiki = {
+              url = "https://mcp.deepwiki.com/mcp";
             };
-          };
 
-          codex.settings.mcp_servers.beeper = lib.mkIf config.programs.codex.enableMcpIntegration {
-            url = beeperUrl;
-            bearer_token_env_var = "BEEPER_ACCESS_TOKEN";
-          };
+            # Obsidian vault "garden" served by yutakobayashidev/livesync-workers; clients sign in with OAuth.
+            garden = {
+              url = "https://livesync-workers.yutakobayashi.workers.dev/mcp";
+            };
 
-          claude-code.mcpServers.beeper = lib.mkIf config.programs.claude-code.enableMcpIntegration {
-            url = beeperUrl;
-            headers.Authorization = "Bearer \${BEEPER_ACCESS_TOKEN}";
+            atuin = {
+              command = lib.getExe pkgs.atuin;
+              args = [ "mcp" ];
+            };
+
+            clinicaltrials = {
+              command = lib.getExe pkgs.clinicaltrialsgov-mcp-server;
+              env = stdioEnv;
+            };
+            crossref = {
+              command = lib.getExe pkgs.crossref-mcp-server;
+              env = stdioEnv;
+            };
+            openalex = {
+              command = lib.getExe pkgs.openalex-mcp-server;
+              env = stdioEnv;
+            };
+            pubmed = {
+              command = lib.getExe pkgs.pubmed-mcp-server;
+              env = stdioEnv // unpaywallEnv;
+            };
+            semantic-scholar.command = lib.getExe pkgs.semanticscholar-mcp;
+            unpaywall = {
+              command = lib.getExe pkgs.unpaywall-mcp;
+              env = unpaywallEnv;
+            };
           };
         };
 

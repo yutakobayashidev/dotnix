@@ -46,14 +46,25 @@ process health, after updating it.
 ## Shared MCP endpoint
 
 The shared MCP module points `beeper` at
-`https://um790-pro.tail29d068.ts.net/v0/mcp`. On UM790-Pro, Tailscale Serve
-proxies that route to the loopback Beeper Server. Keep it tailnet-only (do not
-use Funnel).
+`https://um790-pro.tail29d068.ts.net:8443/v0/mcp`. Tailscale Serve forwards to
+Caddy over a private Unix socket. Caddy proxies only `/v0/mcp` to the loopback
+Beeper Server, replacing the incoming Authorization header with the server-side
+bearer. Clients need only the URL. The official MCP tools are unchanged,
+including send, edit, and delete. Do not use Funnel.
 
-The endpoint requires a Beeper bearer token. Configure the token at runtime in
-your MCP client; the shared URL does not supply credentials. For example, Codex
-can use `bearer_token_env_var = "BEEPER_ACCESS_TOKEN"` in its `beeper` MCP server
-entry. Never put the token itself in dotnix or the Nix store.
+Before provisioning the credential, restrict TCP 8443 on UM790-Pro to the
+intended devices in the tailnet policy. Grants are additive: check for existing
+wildcard rules that also allow this port. Nothing in Caddy filters tool calls
+or grants separate permissions to applications on the same allowed device.
+
+The service stays disabled until `secrets/beeper-mcp.yaml` exists. After
+rotating any exposed bearer, provision the new value under `beeper-mcp-token`
+in that SOPS file, encrypted only to the UM790-Pro recipient. The credential
+is loaded at runtime and the proxy restarts on secret changes. Never commit a
+plaintext token or distribute it to MCP clients. After rollout, initialize MCP
+and list tools from an allowed device, confirm that an unauthorized device
+cannot connect, and check that the API outside `/v0/mcp` returns 404. No message
+needs to be sent to verify the route.
 
 ## Runtime compatibility
 
