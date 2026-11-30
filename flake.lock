@@ -2074,17 +2074,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795924405,
-        "narHash": "sha256-GP/k44m0DYlYNSTEpiZgFvlaIcQp1lFa6V+CRAl5/gc=",
+        "lastModified": 1795997536,
+        "narHash": "sha256-8iaS4y2m8Pp5iEagj8vrx14wgQu7dMxKvvOgF/P524E=",
         "owner": "yutakobayashidev",
         "repo": "nur-packages",
-        "rev": "2208b4d2f18b25e888598c4b43d4d25017aba3cd",
+        "rev": "15987446940855e1b00c5a5d9ecd2511dbe32d16",
         "type": "github"
       },
       "original": {
         "owner": "yutakobayashidev",
         "repo": "nur-packages",
-        "rev": "2208b4d2f18b25e888598c4b43d4d25017aba3cd",
+        "rev": "15987446940855e1b00c5a5d9ecd2511dbe32d16",
         "type": "github"
       }
     },
