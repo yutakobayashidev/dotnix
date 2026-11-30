@@ -41,8 +41,19 @@ deployment. Apply the Home Manager service with `nix run .#switch` or comin.
 Before applying it, stop the transient unit and reload the user manager.
 
 The binary is a nightly distribution; check actual chat retrieval, not only
-process health, before adding an MCP adapter. The shared Desktop MCP configuration
-is unchanged and does not constitute a verified Server MCP deployment.
+process health, after updating it.
+
+## Shared MCP endpoint
+
+The shared MCP module points `beeper` at
+`https://um790-pro.tail29d068.ts.net/v0/mcp`. On UM790-Pro, Tailscale Serve
+proxies that route to the loopback Beeper Server. Keep it tailnet-only (do not
+use Funnel). Grok Bot does not register this endpoint.
+
+The endpoint requires a Beeper bearer token. Configure the token at runtime in
+your MCP client; the shared URL does not supply credentials. For example, Codex
+can use `bearer_token_env_var = "BEEPER_ACCESS_TOKEN"` in its `beeper` MCP server
+entry. Never put the token itself in dotnix or the Nix store.
 
 ## Runtime compatibility
 

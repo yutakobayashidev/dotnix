@@ -34,6 +34,7 @@
     # The hosted VM has no desktop audio session or access to the home tailnet.
     programs = {
       pi.acp.enable = true;
+      mcp.beeper.enable = false;
       codex = {
         acp.enable = true;
         desktopIntegration = false;
