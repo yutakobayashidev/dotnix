@@ -13,7 +13,6 @@ let
   node = lib.getExe pkgs.nodejs_22;
   stateDir = "${config.xdg.stateHome}/twitter-lite";
   reportDir = "${stateDir}/research";
-  credentialKey = "${stateDir}/credential-key";
   runtimeToken = "${stateDir}/runtime-token";
   ownTracksArchive = "${stateDir}/owntracks";
   ownTracksCredential = "${stateDir}/owntracks-credentials.json";
@@ -33,15 +32,13 @@ let
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
     }
-    for (const file of [${builtins.toJSON credentialKey}, ${builtins.toJSON runtimeToken}]) {
     try {
-      writeFileSync(file, randomBytes(32).toString('base64') + '\n', {
+      writeFileSync(${builtins.toJSON runtimeToken}, randomBytes(32).toString('base64') + '\n', {
         flag: 'wx',
         mode: 0o600,
       });
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-    }
     }
   '';
   sharedEnvironment = [
@@ -50,9 +47,6 @@ let
     "OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf"
     "OTEL_TRACES_SAMPLER=always_on"
     "TWITTER_LITE_DB_PATH=${stateDir}/workspace.sqlite"
-    "TWITTER_LITE_CREDENTIAL_KEY_FILE=${credentialKey}"
-    "TWITTER_LITE_BEEPER_CLI=${lib.getExe pkgs.beeper-cli}"
-    "TWITTER_LITE_BEEPER_TARGET=um790"
   ];
   environment = sharedEnvironment ++ [
     "WORKSPACE_OWNTRACKS_ARCHIVE_DIR=${ownTracksArchive}"
@@ -164,8 +158,6 @@ in
           "TWITTER_LITE_MCP_URL=http://100.91.91.87:3006/mcp"
           "TWITTER_LITE_ORIGIN=https://home.yutakobayashi.com"
           "TWITTER_RELAY_BASE_URL=https://tw.home.yutakobayashi.com"
-          "RDT_GATEWAY_URL=https://rdt.home.yutakobayashi.com"
-          "TWITTER_LITE_MASTODON_ORIGINS=https://fedi.yutakobayashi.com"
           "TWITTER_LITE_CODEX_MODEL=gpt-6-astra"
         ];
         UMask = "0077";
