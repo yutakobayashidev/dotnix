@@ -264,8 +264,7 @@ operational reminders, not a replacement for a security alarm.
 
 Ori on UM790-Pro sends MCP traces and operation-duration metrics through the
 existing Tailnet OTLP HTTP collector on B450M-Pro4. Traces are stored in Tempo
-and metrics in VictoriaMetrics. The web process uses `service.name=ori`; the
-event delivery worker uses `service.name=ori-events`. No additional public
+and metrics in VictoriaMetrics. The web process uses `service.name=ori`. No additional public
 ingress or tracing service is needed.
 The services use `OTEL_TRACES_SAMPLER=always_on` so incoming clients cannot
 suppress Ori's diagnostic traces through an unsampled parent context.

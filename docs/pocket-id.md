@@ -116,15 +116,7 @@ The application checks signed access tokens, issuer, audience, expiry, scope,
 and the configured owner subject. ID tokens are not accepted as API tokens.
 Internal Research and execution requests use separate, scoped credentials.
 
-The existing `tunnel-client-personal-workspace` service remains the ChatGPT
-transport. Its upstream URL uses the private HTTPS Tailnet route, supporting
-OAuth discovery without publishing an additional ingress or opening ports.
-In ChatGPT select the existing tunnel, OAuth authentication, and the fixed
-client ID `ori-chatgpt`; retrieve its secret from SOPS key
-`client-secrets/ori-chatgpt` in `secrets/pocket-id-oidc.yaml`. Do not paste the
-secret into issues, logs, or this document. The registered callback is
-`https://chatgpt.com/connector_platform_oauth_redirect`; verify that exact URI
-in the connector settings. Complete Pocket ID passkey authentication there.
+Ori no longer has a ChatGPT tunnel. The `ori-chatgpt` client in Pocket ID is unused.
 
 Muse uses the confidential client `ori-muse` with PKCE enabled and
 `client_secret_basic` token authentication. Its only registered callback is

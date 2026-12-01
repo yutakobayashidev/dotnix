@@ -45,14 +45,6 @@ let
     }
   '';
   sharedEnvironment = [
-    "WORKSPACE_MCP_WEBHOOK_TAILNET_DESTINATIONS=${
-      builtins.toJSON {
-        "https://um790-pro.tail29d068.ts.net" = [
-          "100.91.91.87"
-          "fd7a:115c:a1e0::b901:5b83"
-        ];
-      }
-    }"
     "NODE_ENV=production"
     "OTEL_EXPORTER_OTLP_ENDPOINT=http://B450M-Pro4.tail29d068.ts.net:4318"
     "OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf"
@@ -136,26 +128,6 @@ in
               pkgs.coreutils
             ]
           }:${config.home.profileDirectory}/bin:${config.home.homeDirectory}/.local/bin:/run/current-system/sw/bin"
-        ];
-        UMask = "0077";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
-    twitter-lite-events = {
-      Unit = {
-        Description = "Personal Workspace Beeper events and MCP webhook delivery";
-        Wants = [ "beeper-server.service" ];
-        After = [ "beeper-server.service" ];
-      };
-      Service = {
-        ExecStartPre = "${node} ${initializeState}";
-        ExecStart = "${app}/bin/twitter-lite-events-worker";
-        WorkingDirectory = config.home.homeDirectory;
-        Environment = sharedEnvironment ++ [
-          "OTEL_SERVICE_NAME=ori-events"
-          "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
         ];
         UMask = "0077";
         Restart = "on-failure";
