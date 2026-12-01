@@ -60,6 +60,27 @@
         "type": "github"
       }
     },
+    "beeper-agent-bridge": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nur-packages": "nur-packages"
+      },
+      "locked": {
+        "lastModified": 1796114104,
+        "narHash": "sha256-h3mSDmYhiM9wBMARF8tEQgBdwaawKwYbY8Uxmk6re3g=",
+        "owner": "yutakobayashidev",
+        "repo": "beeper-agent-bridge",
+        "rev": "1cb93283980a3a11cf157423aca7fae11e972c6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yutakobayashidev",
+        "repo": "beeper-agent-bridge",
+        "type": "github"
+      }
+    },
     "bird": {
       "inputs": {
         "nixpkgs": [
@@ -2068,6 +2089,22 @@
       }
     },
     "nur-packages": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796020439,
+        "narHash": "sha256-9JaSkn94URC//3nUzBMA08ajrhrpk2G3mpnODabVvVc=",
+        "owner": "yutakobayashidev",
+        "repo": "nur-packages",
+        "rev": "7f0747e9a89611870c5301a720a0e4d8dec8156b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yutakobayashidev",
+        "repo": "nur-packages",
+        "type": "github"
+      }
+    },
+    "nur-packages_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -2282,6 +2319,7 @@
       "inputs": {
         "agent-skills": "agent-skills",
         "ax": "ax",
+        "beeper-agent-bridge": "beeper-agent-bridge",
         "bird": "bird",
         "birdclaw": "birdclaw",
         "brew-api": "brew-api",
@@ -2323,7 +2361,7 @@
         "nixpkgs-stable": "nixpkgs-stable_2",
         "nixtopsy": "nixtopsy",
         "noren": "noren",
-        "nur-packages": "nur-packages",
+        "nur-packages": "nur-packages_2",
         "omniroute-nixpkgs": "omniroute-nixpkgs",
         "onepassword-shell-plugins": "onepassword-shell-plugins",
         "openai-secure-tunnel-nix": "openai-secure-tunnel-nix",

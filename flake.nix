@@ -198,6 +198,10 @@
       url = "github:yutakobayashidev/ori";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    beeper-agent-bridge = {
+      url = "github:yutakobayashidev/beeper-agent-bridge";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     birdclaw = {
       url = "github:yutakobayashidev/birdclaw";
       inputs.nixpkgs.follows = "nixpkgs";

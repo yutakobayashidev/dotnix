@@ -31,6 +31,11 @@ creation_rules:
       - age:
           - *um790
           - *thinkpad-home
+  - path_regex: ^secrets/beeper-agent-bridge\.yaml$
+    key_groups:
+      - age:
+          - *um790
+          - *thinkpad-home
   - path_regex: ^secrets/dsh-web\.yaml$
     key_groups:
       - age:
