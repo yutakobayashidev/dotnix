@@ -18,7 +18,6 @@
     ./local-mcp.nix
     ./tinyproxy.nix
     ./codex-limit-auto-reset.nix
-    ./personal-workspace-tunnel.nix
     ./virtualbox.nix
     ../desktop.nix
   ];
