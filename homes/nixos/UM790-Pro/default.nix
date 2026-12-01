@@ -14,6 +14,7 @@
       ../desktop.nix
       ./twitter-lite.nix
       ./beeper.nix
+      ./beeper-agent-bridge.nix
       ./dsh.nix
       ./opencode.nix
       ./t3code.nix

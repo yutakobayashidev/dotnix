@@ -14,6 +14,7 @@
     ./experimental-router.nix
     ./atuin-mcp.nix
     ./beeper-mcp.nix
+    ./beeper-agent-bridge-serve.nix
     ./local-mcp.nix
     ./tinyproxy.nix
     ./codex-limit-auto-reset.nix
