@@ -14,4 +14,4 @@ jobs:
   gha-lint:
     permissions:
       contents: read
-    uses: zunoser/reusable-workflows/.github/workflows/gha-lint.yml@9fca6ff223f82d81b1d003fa5cfac0794fad78a7 # v1.3.0
+    uses: zunoser/reusable-workflows/.github/workflows/gha-lint.yml@e49f925999603cbfad56971e70f7e08d3e895541 # v1.3.1
