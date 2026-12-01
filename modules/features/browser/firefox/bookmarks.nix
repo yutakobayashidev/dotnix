@@ -95,6 +95,10 @@ let
           url = "https://opencode.home.yutakobayashi.com/";
         }
         {
+          name = "T3 Web";
+          url = "https://t3.home.yutakobayashi.com/";
+        }
+        {
           name = "";
           url = "https://dsh.home.yutakobayashi.com/";
         }
