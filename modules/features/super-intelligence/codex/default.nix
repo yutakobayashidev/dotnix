@@ -30,7 +30,8 @@ _:
       mkSessionTtsHook =
         script: args:
         mkCommandHook (
-          "SESSION_TTS_HOME=${lib.escapeShellArg sessionTtsHome} "
+          ''if [ -n "''${SSH_CONNECTION:-}" ] || [ "''${SESSION_TTS_DISABLED:-}" = 1 ]; then exit 0; fi; ''
+          + "SESSION_TTS_HOME=${lib.escapeShellArg sessionTtsHome} "
           + "${lib.getExe pkgs.bash} ${lib.escapeShellArg "${sessionTtsRoot}/scripts/${script}"}"
           + lib.optionalString (args != [ ]) " ${lib.escapeShellArgs args}"
         );

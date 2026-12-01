@@ -43,7 +43,10 @@ in
     # The package only prefixes agent CLIs; git, gh and user tools come from here.
     Environment = [
       "HOME=${config.home.homeDirectory}"
+      "CLAUDE_CONFIG_DIR=${config.home.sessionVariables.CLAUDE_CONFIG_DIR}"
+      "CODEX_HOME=${config.home.sessionVariables.CODEX_HOME}"
       "CODEX_MCP_NODE_PATH=${config.home.sessionVariables.CODEX_MCP_NODE_PATH}"
+      "SESSION_TTS_DISABLED=1"
       "PATH=${
         lib.concatStringsSep ":" (
           config.home.sessionPath
