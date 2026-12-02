@@ -1,4 +1,4 @@
-Before starting any task, always read and follow the `SKILL.md` files for `japanese-tech-writing` and `i-have-adhd`.
+Before starting any task, always read and follow `~/.config/claude/skills/japanese-tech-writing/SKILL.md` and `~/.config/claude/skills/i-have-adhd/SKILL.md`.
 
 When asked to clone or modify another repository, use `ghq` to locate or clone it.
 
