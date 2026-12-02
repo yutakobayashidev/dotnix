@@ -218,7 +218,8 @@ in
         proto = "virtiofs";
       }
       {
-        source = "/home/yuta/ghq/git.yutakobayashi.com/yuta/life";
+        # ghq moved the checkout here when the repository moved to GitHub.
+        source = "/home/yuta/ghq/github.com/yutakobayashidev/life";
         mountPoint = "/var/lib/hermes/ghq/git.yutakobayashi.com/yuta/life";
         tag = "life";
         proto = "virtiofs";
