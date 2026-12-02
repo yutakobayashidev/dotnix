@@ -59,6 +59,11 @@ in
       }"
       "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
       "BROWSER=${pkgs.coreutils}/bin/true"
+      # Opt out of product analytics (ingest.t3.codes) and relay tracing.
+      # T3 Code has no settings toggle; agents it spawns inherit these too.
+      "T3CODE_TELEMETRY_ENABLED=false"
+      "DO_NOT_TRACK=1"
+      "T3CODE_OTEL_SDK_DISABLED=true"
     ];
     UMask = "0077";
   };
