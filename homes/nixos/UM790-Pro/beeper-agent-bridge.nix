@@ -20,10 +20,9 @@ let
           id = "muse";
           tokenSha256 = "245342606adbbd8d470b8e69b5e04c005f5088ed99c0281e01a65ece2747b26e";
           receiver = {
-            type = "webhook";
+            type = "muse-link";
             url = "http://127.0.0.1:8788/v1/messages";
             tokenFile = museLinkToken;
-            idempotent = true;
           };
         }
       ];
