@@ -2869,11 +2869,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796150747,
-        "narHash": "sha256-u4gZZhfKL3tgSS/erJ6TQzecu9Tt692dE6qp4Aoo20E=",
+        "lastModified": 1796189093,
+        "narHash": "sha256-eYmSLZULMlEoJWLSo0hmgf6FAEWIlt67Ahq9IstBhQM=",
         "owner": "yutakobayashidev",
         "repo": "ori",
-        "rev": "3f9621216533eb56019c9c05c4dfe1484d18aede",
+        "rev": "b890f567518d29e60ab78df083117543e719b2ed",
         "type": "github"
       },
       "original": {
