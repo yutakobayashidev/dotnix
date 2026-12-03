@@ -96,12 +96,16 @@ in
               clip-to-geometry = true;
             }
 
-            # Firefox Picture-in-Picture
+            # Picture-in-Picture (Firefox / Chromium / Google Chrome)
             {
               matches = [
                 {
                   app-id = "firefox$";
                   title = "^Picture-in-Picture$";
+                }
+                {
+                  app-id = "^(chromium-browser|google-chrome)$";
+                  title = "^Picture in picture$";
                 }
               ];
               open-floating = true;
