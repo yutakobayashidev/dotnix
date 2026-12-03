@@ -22,7 +22,7 @@
     },
     "agent-skills-nix": {
       "inputs": {
-        "home-manager": "home-manager_4",
+        "home-manager": "home-manager_5",
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
@@ -406,22 +406,6 @@
       "original": {
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "type": "github"
-      }
-    },
-    "emil-skills": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1784634297,
-        "narHash": "sha256-7leCez3jlKRxIuMMtQiY0wjn+xPz8E7WmZYII+s/Dxg=",
-        "owner": "emilkowalski",
-        "repo": "skills",
-        "rev": "f6f79ca1d8e9e2d82c8b90d7481b70ca66f4adfb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "emilkowalski",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -1179,6 +1163,28 @@
       }
     },
     "home-manager_4": {
+      "inputs": {
+        "nixpkgs": [
+          "temari",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795325060,
+        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_5": {
       "inputs": {
         "nixpkgs": [
           "twitter-lite",
@@ -2757,20 +2763,17 @@
     },
     "temari": {
       "inputs": {
-        "agent-skills-nix": [
-          "agent-skills"
-        ],
-        "emil-skills": "emil-skills",
+        "home-manager": "home-manager_4",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1785071473,
-        "narHash": "sha256-k0kyppBYCLtEfbV/ISdm1lFCB57JLywy6SyA04ShTrk=",
+        "lastModified": 1795998494,
+        "narHash": "sha256-cMFIPfAyvt8GDFwZLqAk9Z4L+J5iBb74LjQ1BwCuo4Q=",
         "owner": "yutakobayashidev",
         "repo": "temari",
-        "rev": "2d1367e15deca53ef4b06f6ecf24493441505b30",
+        "rev": "2d9760f1caceb6de87a71c72766f8c831cf997f7",
         "type": "github"
       },
       "original": {
