@@ -52,6 +52,7 @@
     ../services/birdclaw
     ../services/searxng
     ../services/linkding
+    ../services/radicale
     inputs.openai-secure-tunnel-nix.nixosModules.tunnel-client
     inputs.disko.nixosModules.disko
     ./disko.nix
