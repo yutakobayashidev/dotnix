@@ -1338,11 +1338,11 @@
     "moonbit-overlay": {
       "flake": false,
       "locked": {
-        "lastModified": 1795689387,
-        "narHash": "sha256-X53o1f3X/WjGrsiJOsM7kfxkSovpKCX8UagTOU/fdd4=",
+        "lastModified": 1796041912,
+        "narHash": "sha256-0doWcDrZuu1K2rao0UoXa4mHzMMxcejB2LlD0CqlmfE=",
         "owner": "moonbit-community",
         "repo": "moonbit-overlay",
-        "rev": "79240b18782b5cf100888841e055d19efb66bd87",
+        "rev": "be597cf50087d0a530b1b8eb10afa97d578d7fa2",
         "type": "github"
       },
       "original": {
