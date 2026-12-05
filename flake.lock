@@ -1301,11 +1301,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795916599,
-        "narHash": "sha256-oguzlcTvgATPZIRJtHQZy4bL/gr8Fe8etq8fE3zsfhs=",
+        "lastModified": 1796205744,
+        "narHash": "sha256-4esiyV/FLWkcHlPAs4awYryk7QhiNDjZgO92xNBR9Vw=",
         "owner": "natsukium",
         "repo": "mcp-servers-nix",
-        "rev": "1e66869d83cb811d2ec801caf99bb2c8f48df7e3",
+        "rev": "015e407c6f12e66e484e6cac7ba04c518e03bf22",
         "type": "github"
       },
       "original": {
