@@ -244,6 +244,10 @@ let
         }
         {
           name = "";
+          url = "https://dav.home.yutakobayashi.com/";
+        }
+        {
+          name = "";
           url = "https://photos.home.yutakobayashi.com/";
           tags = [ "shortcut" ];
         }
