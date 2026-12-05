@@ -68,11 +68,11 @@
         "nur-packages": "nur-packages"
       },
       "locked": {
-        "lastModified": 1796188444,
-        "narHash": "sha256-FLUG06MgAKkVBYm6BSS94t6AdUsosTHR95dfiLbl2YQ=",
+        "lastModified": 1796192155,
+        "narHash": "sha256-BNmTLr+YFmmDcFnseChJWpz/PL41GSWUFx1p0jzhAiM=",
         "owner": "yutakobayashidev",
         "repo": "beeper-agent-bridge",
-        "rev": "9b624c93037dbf51151724a265b4e6559ab2cb81",
+        "rev": "385e62f902c0b34df27ea95eae19652225e5d58c",
         "type": "github"
       },
       "original": {
