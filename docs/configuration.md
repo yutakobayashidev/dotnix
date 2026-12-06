@@ -33,15 +33,6 @@ Adapted from natsukium/dotfiles commits
 [2b03e0e](https://github.com/natsukium/dotfiles/commit/2b03e0effd8ff412c9aa87280d88aac7c32b939e)
 and [f322787](https://github.com/natsukium/dotfiles/commit/f322787d556d6569225c7747303ca13907992a13).
 
-## Flare social client
-
-The `communication` profile enables the Flare social client on `x86_64-linux`
-desktops through `my.programs.flare-social.enable`. The `flare-social` NUR package
-builds the tagged upstream source with a pinned Gradle dependency manifest and
-runs it with JDK 25, WebKitGTK, and GStreamer. It provides a launcher and
-`flare:` / `pixiv:` URL handlers. Set the option to `false` to disable it on an
-individual host.
-
 ## Kohaku CLI
 
 Home Manager installs `kohaku` from the personal NUR `kohaku-cli` package.
