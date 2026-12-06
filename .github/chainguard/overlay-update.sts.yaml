@@ -1,0 +1,15 @@
+# Opens and updates the overlay package update pull request.
+# dotnix predates GitHub's immutable OIDC subject, so its subject is
+# name-based. The numeric owner and repository IDs are matched as well, so a
+# renamed or recreated repository cannot reuse this policy.
+# See docs/octo-sts.md.
+issuer: https://token.actions.githubusercontent.com
+subject: repo:yutakobayashidev/dotnix:ref:refs/heads/main
+claim_pattern:
+  repository_owner_id: '91340399'
+  repository_id: '1130276992'
+  job_workflow_ref: yutakobayashidev/dotnix/\.github/workflows/update-overlays\.yaml@.+
+
+permissions:
+  contents: write
+  pull_requests: write

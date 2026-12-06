@@ -103,7 +103,6 @@ in
                 overlays = [
                   (_final: _prev: {
                     _nix-openclaw-tools = inputs.nix-openclaw-tools;
-                    _ghostty = inputs.ghostty;
                     _repiq = inputs.repiq;
                     _moonbit-overlay = inputs.moonbit-overlay;
                   })
@@ -117,7 +116,6 @@ in
                       gh-nippou = inputs.gh-nippou.packages.${system}.default;
                     }
                   )
-                  inputs.rustowl-flake.overlays.default
                   inputs.firefox-addons.overlays.default
                   inputs.nix-cachyos-kernel.overlays.default
                   inputs.nur-packages.overlays.default

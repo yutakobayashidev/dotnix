@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/**
+      - .github/actions/**
+
+permissions: {}
+
+jobs:
+  gha-lint:
+    permissions:
+      contents: read
+    uses: zunoser/reusable-workflows/.github/workflows/gha-lint.yml@e49f925999603cbfad56971e70f7e08d3e895541 # v1.3.1

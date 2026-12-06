@@ -95,6 +95,10 @@ let
           url = "https://opencode.home.yutakobayashi.com/";
         }
         {
+          name = "T3 Web";
+          url = "https://t3.home.yutakobayashi.com/";
+        }
+        {
           name = "";
           url = "https://dsh.home.yutakobayashi.com/";
         }
@@ -186,11 +190,15 @@ let
         }
         {
           name = "";
+          url = "https://chat.google.com/";
+        }
+        {
+          name = "";
           url = "https://myaccount.google.com/find-your-phone";
         }
         {
           name = "";
-          url = "https://pro.x.com/";
+          url = "https://noren.home.yutakobayashi.com";
         }
         {
           name = "";
@@ -233,6 +241,10 @@ let
         {
           name = "";
           url = "https://cloud.home.yutakobayashi.com/";
+        }
+        {
+          name = "";
+          url = "https://dav.home.yutakobayashi.com/";
         }
         {
           name = "";

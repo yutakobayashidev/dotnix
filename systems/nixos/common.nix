@@ -19,7 +19,6 @@
 
   nixpkgs = {
     overlays = [
-      inputs.ghostty.overlays.default
       (
         _final: prev:
         let
@@ -73,7 +72,6 @@
           version-lsp = inputs.version-lsp.packages.${system}.default;
         }
       )
-      inputs.rustowl-flake.overlays.default
       inputs.firefox-addons.overlays.default
       inputs.nix-cachyos-kernel.overlays.default
       inputs.nur-packages.overlays.default
@@ -112,6 +110,8 @@
     man-pages-ja
     man-pages-posix
   ];
+
+  my.programs.shutdownGuard.enable = lib.mkDefault true;
 
   virtualisation.docker.enable = true;
 

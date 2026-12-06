@@ -161,8 +161,6 @@ Application and system features live in purpose-based namespaces under `modules/
 | `version-control/`    | Git, GitHub CLI, Jujutsu, and repository tools                                 |
 | `window-manager/`     | Niri, labwc, desktop-only Hyprland, status bar, idle handling, and screen lock |
 
-The Grok Bot cloud VM is a standalone Home Manager target (`homeConfigurations.grok-bot`) declared in `modules/standalone.nix`, with settings in `homes/standalone/grok-bot/`. It reuses the `base` and `development` profiles without their NixOS halves. See [setup and recovery](grok-bot.md).
-
 Feature modules register through `flake.modules.{nixos,darwin,homeManager}` and are discovered automatically. Namespace directories have no `default.nix`; a directory with `default.nix` is one feature, so its helper files are not imported separately. Keep application assets alongside their feature. Shared CLI modules apply to every Home Manager host; desktop and host-specific apps are enabled with `my.programs.<name>.enable` (or `my.services.swayidle.enable`) in the corresponding home configuration or profile.
 
 Home Manager deploys repository-backed configuration from the flake source in the Nix store. Initial activation does not require a checkout at the configured `ghq` path; clone the repository only when making or applying later changes.
@@ -250,7 +248,7 @@ are in the [desktop style report](noctalia-style-report.md).
 - **IME**: fcitx5 + [hazkey](https://github.com/aster-void/nix-hazkey) (LLM-powered Japanese input)
 - **Speech-to-text**: Handy with automatic startup and Niri shortcuts
 - **Personal context**: OpenBrief context recall on the ThinkPad (temporarily disabled while its source repository is private)
-- **AI development**: Codex Desktop for Linux, Claude Desktop, Grok Bot, and Hermes Desktop on graphical hosts; [Codex limit auto reset user service](codex-limit-auto-reset.md) on UM790-Pro
+- **AI development**: Codex Desktop for Linux, Claude Desktop, and Hermes Desktop on graphical hosts; [Codex limit auto reset user service](codex-limit-auto-reset.md) on UM790-Pro
 - **Audio production**: Bitwig Studio, native synths/effects, and Windows VST support via PipeWire JACK and yabridge
 - **YubiKey**: PAM U2F authentication (polkit, swaylock)
 - **Development**: Docker, Tailscale, [Android dev template](mobile-template.md), [Hardware dev templates](diy-template.md), VirtualBox on UM790-Pro
@@ -259,7 +257,7 @@ are in the [desktop style report](noctalia-style-report.md).
 - **Reddit**: rdt-gateway on B450M-Pro4 at `https://rdt.home.yutakobayashi.com`, with Streamable HTTP MCP at `https://rdt.home.yutakobayashi.com/mcp` sharing the gateway cache and request limits. Its stdio MCP server is also exposed through OpenAI Secure MCP Tunnel. Add the tunnel as a custom MCP server in ChatGPT; running the tunnel does not automatically install the plugin.
 - **Remote MCP**: [Sandboxed local tools on UM790-Pro](local-mcp-tunnel.md) through an OpenAI Secure MCP Tunnel
 - **Self-hosted services**: Nextcloud, Immich, Gitea, Home Assistant, linkding, n8n, WebHashtag, Grafana, Prometheus, Loki, Claude Code telemetry, Twitter API Safe Relay and rdt-gateway with Secure MCP Tunnel, Twitter Lite, and comin on B450M-Pro4
-- **Personal Workspace (UM790-Pro)**: the `twitter-lite` Home Manager service serves the web app at `https://home.yutakobayashi.com` and HTTP MCP on port 3006, with a dedicated OpenAI Secure MCP Tunnel. The `twitter-lite-runtime` Elixir/OTP user service runs Codex for Board handoffs and Research through an authenticated loopback API on port 4320. It persists execution state under `twitter-lite/execution`; a generated `runtime-token` file is shared with the web app. Unfinished runs are interrupted on restart and resume only by explicit followup. The `twitter-lite-events` user service independently monitors Beeper through the `um790` CLI target and delivers queued MCP Events webhooks, sharing the app SQLite database and credential key.
+- **Personal Workspace (UM790-Pro)**: the `twitter-lite` Home Manager service serves the web app at `https://home.yutakobayashi.com` and HTTP MCP on port 3006. The `twitter-lite-runtime` Elixir/OTP user service runs Codex for Board handoffs and Research through an authenticated loopback API on port 4320. It persists execution state under `twitter-lite/execution`; a generated `runtime-token` file is shared with the web app. Unfinished runs are interrupted on restart and resume only by explicit followup.
 - **Agent microVMs**: Hermes Agent on UM790-Pro (Slack and Discord) and OpenClaw on B450M-Pro4 via microvm.nix
 
 ### macOS
@@ -273,7 +271,7 @@ are in the [desktop style report](noctalia-style-report.md).
 
 ## Managed tools
 
-- **AI Development**: amp (Amp), omp (Oh My Pi), claude-code, codex, dsh (DeepSeek Harness, including the [Web UI on UM790-Pro](dsh-web.md)), grok, opencode (including the [Web UI on UM790-Pro](opencode-web.md)), pi, ccusage; Codex-enabled environments include [codex-transcribe](https://github.com/nakasyou/codex-transcribe) for audio transcription using the existing Codex login (`codex-transcribe recording.wav --language ja`)
+- **AI Development**: amp (Amp), omp (Oh My Pi), claude-code, codex, dsh (DeepSeek Harness, including the [Web UI on UM790-Pro](dsh-web.md)), grok, opencode (including the [Web UI on UM790-Pro](opencode-web.md)), pi, T3 Code ([headless server on UM790-Pro](t3code-web.md)), ccusage; Codex-enabled environments include [codex-transcribe](https://github.com/nakasyou/codex-transcribe) for audio transcription using the existing Codex login (`codex-transcribe recording.wav --language ja`)
 - **Version Control**: git, lazygit, git-lfs, git-wt
 - **Core CLI**: ripgrep, fzf, jq, zoxide, lsd, btop, yazi, tmux
 - **Communication**: Beeper Desktop and local MCP; Beeper CLI on UM790-Pro only; halloy (IRC)

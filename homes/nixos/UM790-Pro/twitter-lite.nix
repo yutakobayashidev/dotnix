@@ -34,33 +34,24 @@ let
       if (error.code !== 'EEXIST') throw error;
     }
     for (const file of [${builtins.toJSON credentialKey}, ${builtins.toJSON runtimeToken}]) {
-    try {
-      writeFileSync(file, randomBytes(32).toString('base64') + '\n', {
-        flag: 'wx',
-        mode: 0o600,
-      });
-    } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
-    }
+      try {
+        writeFileSync(file, randomBytes(32).toString('base64') + '\n', {
+          flag: 'wx',
+          mode: 0o600,
+        });
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+      }
     }
   '';
   sharedEnvironment = [
-    "WORKSPACE_MCP_WEBHOOK_TAILNET_DESTINATIONS=${
-      builtins.toJSON {
-        "https://um790-pro.tail29d068.ts.net" = [
-          "100.91.91.87"
-          "fd7a:115c:a1e0::b901:5b83"
-        ];
-      }
-    }"
     "NODE_ENV=production"
     "OTEL_EXPORTER_OTLP_ENDPOINT=http://B450M-Pro4.tail29d068.ts.net:4318"
     "OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf"
     "OTEL_TRACES_SAMPLER=always_on"
     "TWITTER_LITE_DB_PATH=${stateDir}/workspace.sqlite"
+    # Encrypts the signing secrets of MCP Events subscriptions.
     "TWITTER_LITE_CREDENTIAL_KEY_FILE=${credentialKey}"
-    "TWITTER_LITE_BEEPER_CLI=${lib.getExe pkgs.beeper-cli}"
-    "TWITTER_LITE_BEEPER_TARGET=um790"
   ];
   environment = sharedEnvironment ++ [
     "WORKSPACE_OWNTRACKS_ARCHIVE_DIR=${ownTracksArchive}"
@@ -143,26 +134,6 @@ in
       };
       Install.WantedBy = [ "default.target" ];
     };
-    twitter-lite-events = {
-      Unit = {
-        Description = "Personal Workspace Beeper events and MCP webhook delivery";
-        Wants = [ "beeper-server.service" ];
-        After = [ "beeper-server.service" ];
-      };
-      Service = {
-        ExecStartPre = "${node} ${initializeState}";
-        ExecStart = "${app}/bin/twitter-lite-events-worker";
-        WorkingDirectory = config.home.homeDirectory;
-        Environment = sharedEnvironment ++ [
-          "OTEL_SERVICE_NAME=ori-events"
-          "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
-        ];
-        UMask = "0077";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
     twitter-lite = {
       Unit = {
         Description = "Personal Workspace";
@@ -192,9 +163,19 @@ in
           "TWITTER_LITE_MCP_URL=http://100.91.91.87:3006/mcp"
           "TWITTER_LITE_ORIGIN=https://home.yutakobayashi.com"
           "TWITTER_RELAY_BASE_URL=https://tw.home.yutakobayashi.com"
-          "RDT_GATEWAY_URL=https://rdt.home.yutakobayashi.com"
-          "TWITTER_LITE_MASTODON_ORIGINS=https://fedi.yutakobayashi.com"
           "TWITTER_LITE_CODEX_MODEL=gpt-6-astra"
+          # MCP Events callbacks to Hermes go through Tailscale Serve on this host.
+          "WORKSPACE_MCP_WEBHOOK_TAILNET_DESTINATIONS=${
+            builtins.toJSON {
+              "https://um790-pro.tail29d068.ts.net" = [
+                "100.91.91.87"
+                "fd7a:115c:a1e0::b901:5b83"
+              ];
+            }
+          }"
+          # Activity events also go to Muse through muse-link (beeper-agent-bridge.nix).
+          "WORKSPACE_MUSE_LINK_URL=http://127.0.0.1:8788/v1/messages"
+          "WORKSPACE_MUSE_LINK_TOKEN_FILE=${config.xdg.stateHome}/muse-link/bearer-token"
         ];
         UMask = "0077";
         Restart = "on-failure";

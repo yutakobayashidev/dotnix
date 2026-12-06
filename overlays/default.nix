@@ -9,6 +9,15 @@
     llm-agents = inputs.llm-agents.packages.${final.stdenv.hostPlatform.system};
   };
 
+  # Built with rustowl-flake's own nixpkgs, matching nix-community.cachix.org.
+  rustowl = final: _prev: {
+    inherit (inputs.rustowl-flake.packages.${final.stdenv.hostPlatform.system}) rustowl rustowl-nvim;
+  };
+
+  wayluse = final: _prev: {
+    wayluse = inputs.wayluse.packages.${final.stdenv.hostPlatform.system}.default;
+  };
+
   stable = _final: prev: {
     stable = import inputs.nixpkgs-stable {
       inherit (prev.stdenv.hostPlatform) system;
@@ -23,29 +32,6 @@
       preBuild = (old.preBuild or "") + ''
         export LIBGIT2_NO_VENDOR=0
       '';
-    });
-
-    # The nixpkgs Cargo hook requires system libraries instead of vendoring them.
-    rustowl = prev.rustowl.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [
-        final.aws-lc
-        final.rust-jemalloc-sys
-      ];
-    });
-
-    # Native expiring credentials require gh >= 2.103.0.
-    gh = prev.gh.overrideAttrs (_: {
-      version = "2.103.2";
-      src = final.fetchFromGitHub {
-        owner = "cli";
-        repo = "cli";
-        tag = "v2.103.2";
-        hash = "sha256-g79A0s6PZdALB9aWVZV12Om/2uKVE1Zac2aFkqwa7MQ=";
-        postCheckout = ''
-          git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
-        '';
-      };
-      vendorHash = "sha256-e9E2iTwF8kYNgW7Vs5upQBD2VT2lJ4dZcUDUk+igq/Y=";
     });
 
     session-tts =

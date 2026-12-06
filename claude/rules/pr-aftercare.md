@@ -4,7 +4,7 @@ Workflow for CI monitoring and review handling after creating a PR.
 
 ## 1. CI Watch
 
-Immediately after PR creation, wait for CI to complete and check results.
+Immediately after PR creation, wait for CI to complete and check results. When the harness provides `watch_pull_request`, use it and end the turn; it wakes you when checks finish. Otherwise:
 
 ```bash
 gh pr checks <PR_NUMBER> --watch --fail-fast

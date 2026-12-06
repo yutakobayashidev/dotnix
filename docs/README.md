@@ -11,8 +11,6 @@
 - [systems/M2-MacBook-Air.md](systems/M2-MacBook-Air.md) - nix-darwin installation guide for macOS
 - [systems/Galaxy-S23FE.md](systems/Galaxy-S23FE.md) - nix-on-droid installation guide for Android
 
-- [grok-bot.md](grok-bot.md) - Standalone Home Manager on the Grok Bot cloud VM
-
 ### Operations
 
 - [tailscale-initrd.md](tailscale-initrd.md) - Initrd ACL, enrollment rotation and SSH key preparation
@@ -21,6 +19,7 @@
 - [remote-build.md](remote-build.md) - Build B450M and ThinkPad packages on UM790 over Tailscale
 - [rsshub.md](rsshub.md) - RSSHub private routes and the DISTANCE MEDIA feed
 - [pocket-id.md](pocket-id.md) - Pocket ID, Cloudflare Tunnel, and account recovery
+- [octo-sts.md](octo-sts.md) - Self-hosted Octo STS for short-lived GitHub App tokens in Actions
 - [B450M-Pro4-HDD-service-storage.md](B450M-Pro4-HDD-service-storage.md) - B450M-Pro4 HDD service storage setup
 - [B450M-Pro4-s3s.md](B450M-Pro4-s3s.md) - s3s (Splatoon 3 stats uploader) workflow
 - [hermes-agent-discord.md](hermes-agent-discord.md) - Discord setup for the UM790-Pro Hermes Agent microVM
@@ -38,7 +37,7 @@
 - [Configuration reference](configuration.md) — hosts, modules, and managed tools
 - [Firefox](firefox.md) — bookmarks, search engines, and Parfait
 - [Agent skills](agent-skills.md) — source maintenance and local development
-- [Agent Desktop](agent-desktop.md) — Linux desktop automation and Wayland limitations
+- [Wayluse](wayluse.md) — Wayland desktop automation daemon and agent skill
 - [Beeper Server](beeper-server.md)
 - [GitHub authentication](github-auth.md)
 - [Ghidra CLI](ghidra-cli.md)

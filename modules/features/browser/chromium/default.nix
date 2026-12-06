@@ -29,6 +29,7 @@ _:
             { id = "kpgefcfmnafjgpblomihpgmejjdanjjp"; } # nos2x
             { id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; } # Claude
             { id = "hehggadaopoacecdllhhajmbjkdcmajg"; } # ChatGPT
+            { id = "mfnicocicmmlkpjnaffgihfjhdgjkdjg"; } # OpenCode Browse
             { id = "jnakhhjmpmoohbjgfccbccfoifnmbdjd"; } # Muse from Meta
             { id = "lkihjlcipnbgeokmfnpogjfflofbfhga"; } # Are.na
             { id = "opfckbclghgjapgbpncggbllfpiegnbm"; } # Miro
@@ -37,6 +38,7 @@ _:
             { id = "neebplgakaahbhdphmkckjjcegoiijjo"; } # Keepa
             { id = "kpffakljoffeckbckheiheogajnofdpc"; } # Amazonの個人情報を隠します
             { id = "pjginhohpenlemfdcjbahjbhnpinfnlm"; } # CRX GCal URL Opener
+            { id = "jijlppfhlfgamaofmpafjpibhdmmcbde"; } # K-ON! theme
           ];
         };
       };

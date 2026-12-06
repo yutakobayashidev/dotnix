@@ -30,7 +30,8 @@ _:
       mkSessionTtsHook =
         script: args:
         mkCommandHook (
-          "SESSION_TTS_HOME=${lib.escapeShellArg sessionTtsHome} "
+          ''if [ -n "''${SSH_CONNECTION:-}" ] || [ "''${SESSION_TTS_DISABLED:-}" = 1 ]; then exit 0; fi; ''
+          + "SESSION_TTS_HOME=${lib.escapeShellArg sessionTtsHome} "
           + "${lib.getExe pkgs.bash} ${lib.escapeShellArg "${sessionTtsRoot}/scripts/${script}"}"
           + lib.optionalString (args != [ ]) " ${lib.escapeShellArgs args}"
         );
@@ -66,11 +67,14 @@ _:
           )
         else
           "none";
+      goProfile = (pkgs.formats.toml { }).generate "go.config.toml" {
+        model = "deepseek-v4.1-flash";
+        model_provider = "opencode-go";
+        model_reasoning_effort = "xhigh";
+      };
       settings = {
         approval_policy = "on-request";
         approvals_reviewer = "auto_review";
-        model = "gpt-6-astra";
-        model_reasoning_effort = "medium";
         model_reasoning_summary = "concise";
         model_verbosity = "low";
         personality = "pragmatic";
@@ -78,6 +82,13 @@ _:
         suppress_unstable_features_warning = true;
         web_search = "live";
         oss_provider = "lmstudio";
+
+        model_providers.opencode-go = {
+          name = "OpenCode Go";
+          base_url = "https://opencode.ai/inference/go/openai/v1";
+          env_key = "OPENCODE_API_KEY";
+          wire_api = "responses";
+        };
 
         apps."asdk_app_6a60662bf1888191a2da3c0b2f811534".enabled = false;
 
@@ -122,51 +133,6 @@ _:
           "presentations@openai-primary-runtime".enabled = true;
         };
       };
-      rawSettings =
-        if config.programs.codex.settings == null then { } else config.programs.codex.settings;
-      baseSettings = lib.removeAttrs rawSettings [ "mcp_servers" ];
-      settingMcpServers = rawSettings.mcp_servers or { };
-      sharedMcpServers = lib.mapAttrs (
-        name: server:
-        lib.hm.mcp.transformMcpServer {
-          inherit server;
-          exclude = [
-            "headers"
-            "type"
-          ];
-          extraTransforms = [
-            (s: s // lib.optionalAttrs (s.headers or { } != { }) { http_headers = s.headers; })
-            lib.hm.mcp.addType
-            (lib.hm.mcp.wrapEnvFilesCommand { inherit pkgs name; })
-          ];
-        }
-      ) config.programs.mcp.servers;
-      inlineConfig = inputs.mcp-servers-nix.lib.mkConfig pkgs {
-        flavor = "codex";
-        format = "toml-inline";
-        fileName = "codex-inline-config.toml";
-        settings = baseSettings // {
-          servers = sharedMcpServers // settingMcpServers;
-        };
-      };
-      codexWrapper =
-        (pkgs.writeShellApplication {
-          name = "codex";
-          text = ''
-            ${lib.optionalString cfg.desktopIntegration ''
-              export SESSION_TTS_HOME=${lib.escapeShellArg sessionTtsHome}
-            ''}
-
-            config_args=()
-            while IFS= read -r config; do
-              config_args+=(--config "$config")
-            done < ${inlineConfig}
-            exec ${lib.getExe pkgs.llm-agents.codex} "''${config_args[@]}" "$@"
-          '';
-        }).overrideAttrs
-          {
-            inherit (pkgs.llm-agents.codex) version;
-          };
     in
     {
       options.my.programs.codex = {
@@ -223,8 +189,10 @@ _:
         programs.codex = {
           enable = true;
           enableMcpIntegration = true;
-          package = codexWrapper;
+          package = pkgs.llm-agents.codex;
+          mutableSettings = true;
           inherit settings;
+          hooks = lib.mkIf cfg.desktopIntegration codexHooks.hooks;
         };
 
         programs.agent-skills = lib.mkIf cfg.desktopIntegration {
@@ -262,6 +230,8 @@ _:
         };
 
         home = {
+          sessionVariables.CODEX_MCP_NODE_PATH = lib.getExe pkgs.nodejs_24;
+
           packages = [
             pkgs.llm-agents.codex-auth
           ]
@@ -269,18 +239,15 @@ _:
             pkgs.session-tts
             inputs.codex-transcribe.packages.${pkgs.stdenv.hostPlatform.system}.default
           ]
-          ++ lib.optional cfg.acp.enable (pkgs.llm-agents.codex-acp.override { codex = codexWrapper; });
+          ++ lib.optional cfg.acp.enable (
+            pkgs.llm-agents.codex-acp.override { codex = pkgs.llm-agents.codex; }
+          );
 
           file = {
-            # Codex updates its user config at runtime, so only immutable
-            # defaults are injected by the wrapper.
-            "${codexConfigDir}/config.toml".enable = false;
+            ".codex/go.config.toml".source = goProfile;
             "${codexConfigDir}/rules".source = config.lib.file.mkOutOfStoreSymlink "${codexDotfilesDir}/rules";
             "${codexConfigDir}/AGENTS.md".source =
               config.lib.file.mkOutOfStoreSymlink "${codexDotfilesDir}/AGENTS.md";
-            "${codexConfigDir}/hooks.json" = lib.mkIf cfg.desktopIntegration {
-              text = builtins.toJSON codexHooks;
-            };
           };
         };
       };

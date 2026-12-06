@@ -12,29 +12,33 @@
     ../services/comin
     (modulesPath + "/installer/scan/not-detected.nix")
     ./experimental-router.nix
+    ./atuin-mcp.nix
+    ./beeper-mcp.nix
+    ./beeper-agent-bridge-serve.nix
     ./local-mcp.nix
     ./tinyproxy.nix
     ./codex-limit-auto-reset.nix
-    ./personal-workspace-tunnel.nix
     ./virtualbox.nix
     ../desktop.nix
   ];
 
   ext.security.secureboot.enable = true;
-  my.nix.remoteBuild.builder.enable = true;
   nix.settings = {
     max-jobs = 4;
     cores = 4;
   };
-  my.profiles = {
-    base.enable = true;
-    communication.enable = true;
-    desktop.enable = true;
-    development.enable = true;
-    media.enable = true;
-    network.enable = true;
-    productivity.enable = true;
-    security.enable = true;
+  my = {
+    nix.remoteBuild.builder.enable = true;
+    profiles = {
+      base.enable = true;
+      communication.enable = true;
+      desktop.enable = true;
+      development.enable = true;
+      media.enable = true;
+      network.enable = true;
+      productivity.enable = true;
+      security.enable = true;
+    };
   };
 
   boot = {

@@ -21,6 +21,7 @@
     ../services/grafana
     ../services/rsshub
     ../services/pocket-id
+    ../services/octo-sts
     ../services/noren
     ../services/simple-nostr-relay
     ../services/webhashtag-rust-server
@@ -33,7 +34,6 @@
     ../services/cloudflare-error-page
     ../services/traefik
     ../services/atuin
-    ../services/couchdb
     ../services/coredns
     ../services/twitter-api-safe-relay
     ../services/rdt-gateway
@@ -41,6 +41,7 @@
     ../services/twitter-lite
     ../services/dsh-web
     ../services/opencode-web
+    ../services/t3code-web
     ../services/s3s
     ../services/aivisspeech
     ../services/voicevox
@@ -51,9 +52,11 @@
     ../services/birdclaw
     ../services/searxng
     ../services/linkding
+    ../services/radicale
     inputs.openai-secure-tunnel-nix.nixosModules.tunnel-client
     inputs.disko.nixosModules.disko
     ./disko.nix
+    ./livesync-backup-monitoring.nix
     inputs.nur-packages.nixosModules.px4_drv
   ];
 
@@ -73,6 +76,13 @@
       authorizedKeys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABdpbq18WuxHl3bigJsx7haTUvzufUa/9TKcuTBjn8g yuta-initrd-unlock"
       ];
+    };
+    services.livesync-backup = {
+      enable = true;
+      repository = "s3:https://8b50ea3379fb9efb39ecef76cfcaa04a.r2.cloudflarestorage.com/restic-backup/${config.networking.hostName}/livesync";
+      settingsFile = config.sops.secrets.livesync-backup-settings.path;
+      passwordFile = config.sops.secrets.livesync-backup-password.path;
+      environmentFile = config.sops.secrets.restic-r2-credentials.path;
     };
     services.cloudflared-tunnel = {
       enable = true;
@@ -121,11 +131,6 @@
 
   # USB Wi-Fi may need several authentication attempts after a cold boot.
   systemd.network.wait-online.timeout = 300;
-
-  sops.secrets.wifi = {
-    owner = "wpa_supplicant";
-    group = "wpa_supplicant";
-  };
 
   # Loki throttles WAL writes when its filesystem exceeds 90% usage.
   services.loki.dataDir = "/srv/bulk/loki";
@@ -186,6 +191,7 @@
   };
 
   my.services.monitoring.enable = true;
+  my.services.monitoring.scrapeHosts.UM790-Pro = "um790-pro.tail29d068.ts.net";
   my.services.agentTelemetry = {
     enable = true;
     mode = "server";
@@ -240,8 +246,15 @@
 
   virtualisation.docker.enable = true;
 
-  sops.secrets.cloudflared-tunnel = {
-    sopsFile = ./secrets.yaml;
+  sops.secrets = {
+    wifi = {
+      owner = "wpa_supplicant";
+      group = "wpa_supplicant";
+    };
+    restic-r2-credentials.sopsFile = ../../../secrets/restic-backup-B450M-Pro4.yaml;
+    livesync-backup-settings.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
+    livesync-backup-password.sopsFile = ../../../secrets/livesync-backup-B450M-Pro4.yaml;
+    cloudflared-tunnel.sopsFile = ./secrets.yaml;
   };
 
   my.devices.nvidia.enable = true;

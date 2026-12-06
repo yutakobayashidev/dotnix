@@ -28,7 +28,6 @@
           bird = inputs.bird.packages.${system}.bird;
           discrawl = inputs.nix-openclaw-tools.packages.${system}.discrawl;
           edcb-tools = inputs.edcb-tools.packages.${system}.edcb-tools;
-          ghostty = inputs.ghostty.packages.${system}.default;
           gh-graph = inputs.gh-graph.packages.${system}.default;
           gh-nippou = inputs.gh-nippou.packages.${system}.default;
           immich-go-no-docs = prev.symlinkJoin {
@@ -73,7 +72,6 @@
           version-lsp = inputs.version-lsp.packages.${system}.default;
         }
       )
-      inputs.rustowl-flake.overlays.default
       inputs.firefox-addons.overlays.default
       inputs.nix-cachyos-kernel.overlays.default
       inputs.nur-packages.overlays.default

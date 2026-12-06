@@ -171,25 +171,31 @@ Check `http://127.0.0.1:8428/targets` on the server, or query
 sensors, binary sensors, climates, lights, switches and locks. Narrow it to observed
 entity IDs if unrelated sensors are added later.
 
-## Local backup
+## Backup
 
-Restic stores encrypted snapshots at `/srv/bulk/backups/home-assistant` daily
-at 03:00 with up to 45 minutes jitter. The service requires `/srv/bulk` to be
-mounted. This is a separate disk on the same machine, not an off-site backup.
+Restic stores encrypted snapshots off-site in Cloudflare R2, at
+`restic-backup/B450M-Pro4/home-assistant`, daily at 03:00 with up to 45 minutes
+jitter. tofu-configuration owns the `restic-backup` bucket and a token scoped to
+it (`homelab-prod-restic-backup-r2`).
 
-Create the repository password once, directly at its persistent destination:
+`secrets/restic-backup-B450M-Pro4.yaml` (sops, readable by
+B450M-Pro4 and `thinkpad-home`) holds the repository password
+(`restic-password`) and the R2 access key ID and secret
+(`restic-r2-credentials`, passed as `environmentFile`). Losing the password
+makes the repository unreadable; `thinkpad-home` decrypting the file is the
+recovery copy outside this machine. Never re-encrypt the password with a new
+value: the existing repository keeps the old one. To rotate the R2 token,
+replace it in tofu-configuration and update `restic-r2-credentials` from
+`tofu -chdir=infra/global output -raw restic_backup_access_key_id` and
+`restic_backup_secret_access_key`.
+
+The first run initializes the repository. To run one now and inspect it:
 
 ```sh
-sudo sh -c 'umask 077; test ! -e /var/lib/home-assistant-secrets/restic-password && openssl rand -base64 48 > /var/lib/home-assistant-secrets/restic-password'
 sudo systemctl start restic-backups-home-assistant
 sudo restic-home-assistant snapshots
 sudo restic-home-assistant check
 ```
-
-Keep a separate recovery copy of this password in a password manager. Losing it
-makes the repository unreadable. The timer skips backups until the password is
-present. Secrets remain outside Git and the Nix store. `/var/lib` is already
-persistent on this impermanent host.
 
 The prepare step uses SQLite's online `.backup` API as `hass`, excluding the
 live DB/WAL/SHM from Restic. Matter Server is briefly stopped while copying its
@@ -225,16 +231,6 @@ the existing Matter state directory. It uses systemd DynamicUser, so
 host's directory layout and ownership rather than replacing that symlink or
 blindly restoring an old numeric UID. Start the services and verify history and
 paired devices. Do not run two controllers with a copied fabric concurrently.
-
-### Later migration to R2
-
-The reference uses `s3:https://ACCOUNT.r2.cloudflarestorage.com/restic-backup/HOST/SERVICE`.
-When ready, create the bucket and scoped credentials, change the Restic
-repository, and supply `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` through a
-root-only `environmentFile` (prefer sops). Keep the repository password safe.
-Use Restic's `copy` command with the local repository as the source if retaining
-existing snapshots; merely changing the URL starts a separate repository.
-Verify the R2 snapshots and a restore before removing local backups.
 
 ## Diagnostics and sources
 

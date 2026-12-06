@@ -8,6 +8,7 @@
       ../../desktop.nix
       ../desktop.nix
     ];
+    my.programs.mcp.enable = true;
     home.packages = with pkgs; [
       alcom
       beatoraja

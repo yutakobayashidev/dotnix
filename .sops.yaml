@@ -7,12 +7,41 @@ keys:
   - &thinkpad-home age18vhwvn7ra09rhdc3ex5scd6n96w3lvpv54sa2gvky7559exdhyus6gjmln
 
 creation_rules:
+  - path_regex: ^secrets/beeper-mcp\.yaml$
+    key_groups:
+      - age:
+          - *um790
+  - path_regex: ^secrets/octo-sts\.yaml$
+    key_groups:
+      - age:
+          - *b450m
+          - *thinkpad-home
   - path_regex: ^systems/nixos/services/omniroute/secrets\.env$
     key_groups:
       - age:
           - *b450m
           - *thinkpad-home
+  - path_regex: ^secrets/radicale\.yaml$
+    key_groups:
+      - age:
+          - *b450m
+          - *thinkpad-home
+  - path_regex: ^secrets/(livesync-backup|restic-backup)-B450M-Pro4\.yaml$
+    key_groups:
+      - age:
+          - *b450m
+          - *thinkpad-home
   - path_regex: ^secrets/opencode-web\.yaml$
+    key_groups:
+      - age:
+          - *um790
+          - *thinkpad-home
+  - path_regex: ^secrets/beeper-agent-bridge\.yaml$
+    key_groups:
+      - age:
+          - *um790
+          - *thinkpad-home
+  - path_regex: ^secrets/dsh-web\.yaml$
     key_groups:
       - age:
           - *um790
@@ -102,10 +131,6 @@ creation_rules:
           - *um790
           - *b450m
           - *m2-macbook-air
-  - path_regex: systems/nixos/services/couchdb/secrets\.yaml$
-    key_groups:
-      - age:
-          - *b450m
   - path_regex: modules/features/media/gallery-dl/secrets\.yaml$
     key_groups:
       - age:
