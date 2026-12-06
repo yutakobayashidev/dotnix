@@ -57,11 +57,10 @@ the new policy must apply immediately:
 
 ## Policies in dotnix
 
-| Identity         | Workflow (job)                                                                                | Permissions                        |
-| ---------------- | --------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `flake-update`   | `_update-flake-reusable.yaml`, called by `update-flake.yaml` and `update-flake-frequent.yaml` | Contents and Pull requests write   |
-| `overlay-update` | `update-overlays.yaml`                                                                        | Contents and Pull requests write   |
-| `auto-rebase`    | `auto-rebase.yaml`                                                                            | Contents write, Pull requests read |
+| Identity       | Workflow (job)                                                                                | Permissions                        |
+| -------------- | --------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `flake-update` | `_update-flake-reusable.yaml`, called by `update-flake.yaml` and `update-flake-frequent.yaml` | Contents and Pull requests write   |
+| `auto-rebase`  | `auto-rebase.yaml`                                                                            | Contents write, Pull requests read |
 
 Each workflow gets its token through `.github/actions/setup-git-bot` with
 `identity: <identity>`, and needs `id-token: write` on the job. The token

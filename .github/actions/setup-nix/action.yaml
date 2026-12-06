@@ -2,20 +2,41 @@
 name: Setup Nix
 description: Install Nix and configure caches
 
+inputs:
+  multi-user:
+    description: >-
+      Install a multi-user Nix with a root-owned store. NixOS VM tests need
+      it: their guests mount the host store, and ssh inside them refuses
+      configuration files under /nix/store that root does not own.
+    default: 'false'
+
 runs:
   using: composite
   steps:
-    - name: Install Nix
+    # The caches of flake.nix's nixConfig, repeated in both installers:
+    # nixConfig only applies while Nix evaluates the flake. nix-fast-build then
+    # builds plain .drv files, which see nix.conf alone. Without these the
+    # build compiled what the caches already hold, such as Codex from
+    # cache.numtide.com. Do not add cachix-action after this: `cachix use`
+    # appends a plain `substituters =` line, which discards these extras.
+    - name: Install Nix (single-user)
+      if: inputs.multi-user != 'true'
       uses: nixbuild/nix-quick-install-action@v35 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
       with:
         github_access_token: ${{ github.token }}
         nix_conf: |
           access-tokens = github.com=${{ github.token }}
-    - uses: cachix/cachix-action@v17 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
+          extra-substituters = https://cache.numtide.com https://yuta.cachix.org https://devenv.cachix.org https://nix-community.cachix.org https://vicinae.cachix.org https://niri.cachix.org https://cache.nixos-cuda.org
+          extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= yuta.cachix.org-1:VGiC7m0kQjut7lp+RG/9pCRHFpzf11ELQrM2Nc2QCCk= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc= niri.cachix.org-1:Wv0UzwLBOfMIiQRtEPf50VzM2g0R0u1uJj59y/v68cM= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
+    - name: Install Nix (multi-user)
+      if: inputs.multi-user == 'true'
+      uses: cachix/install-nix-action@v32.1.0 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
       with:
-        name: numtide
-        skipPush: true
+        github_access_token: ${{ github.token }}
+        extra_nix_config: |
+          extra-substituters = https://cache.numtide.com https://yuta.cachix.org https://devenv.cachix.org https://nix-community.cachix.org https://vicinae.cachix.org https://niri.cachix.org https://cache.nixos-cuda.org
+          extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= yuta.cachix.org-1:VGiC7m0kQjut7lp+RG/9pCRHFpzf11ELQrM2Nc2QCCk= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc= niri.cachix.org-1:Wv0UzwLBOfMIiQRtEPf50VzM2g0R0u1uJj59y/v68cM= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
     - name: Setup niks3
-      uses: Mic92/niks3-action@v1.0.2 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
+      uses: Mic92/niks3-action@v1.12.0 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
       with:
         server-url: https://niks3.yutakobayashi.com

@@ -5,8 +5,8 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/_update-flake-reusable.yaml':
         - 'actions/checkout@v7.0.0'
-        - 'cachix/cachix-action@v17'
-        - 'mic92/niks3-action@v1.0.2'
+        - 'cachix/install-nix-action@v32.1.0'
+        - 'mic92/niks3-action@v1.12.0'
         - 'nixbuild/nix-quick-install-action@v35'
         - 'octo-sts/action@v1.1.1'
     '.github/workflows/auto-rebase.yaml':
@@ -15,30 +15,24 @@ workflows:
     '.github/workflows/ci.yaml': []
     '.github/workflows/infra-check.yaml':
         - 'actions/checkout@v7.0.0'
-        - 'cachix/cachix-action@v17'
-        - 'mic92/niks3-action@v1.0.2'
+        - 'cachix/install-nix-action@v32.1.0'
+        - 'mic92/niks3-action@v1.12.0'
         - 'nixbuild/nix-quick-install-action@v35'
     '.github/workflows/infra-deploy.yaml':
         - 'actions/checkout@v7.0.0'
         - 'actions/upload-artifact@v4.6.2'
-        - 'cachix/cachix-action@v17'
-        - 'mic92/niks3-action@v1.0.2'
+        - 'cachix/install-nix-action@v32.1.0'
+        - 'mic92/niks3-action@v1.12.0'
         - 'nixbuild/nix-quick-install-action@v35'
         - 'tailscale/github-action@v4.1.2'
     '.github/workflows/nix-build.yaml':
         - 'actions/checkout@v7.0.0'
-        - 'cachix/cachix-action@v17'
+        - 'cachix/install-nix-action@v32.1.0'
         - 'dorny/paths-filter@v4.0.1'
-        - 'mic92/niks3-action@v1.0.2'
+        - 'mic92/niks3-action@v1.12.0'
         - 'nixbuild/nix-quick-install-action@v35'
     '.github/workflows/update-flake-frequent.yaml': []
     '.github/workflows/update-flake.yaml': []
-    '.github/workflows/update-overlays.yaml':
-        - 'actions/checkout@v7.0.0'
-        - 'cachix/cachix-action@v17'
-        - 'mic92/niks3-action@v1.0.2'
-        - 'nixbuild/nix-quick-install-action@v35'
-        - 'octo-sts/action@v1.1.1'
 dependencies:
     'actions/checkout@v7.0.0':
         ref: 'v7.0.0'
@@ -50,19 +44,19 @@ dependencies:
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
-    'cachix/cachix-action@v17':
-        ref: 'v17'
-        commit: 'sha1-38b082610b782e7e93e209c35fd730d399dee866'
+    'cachix/install-nix-action@v32.1.0':
+        ref: 'v32.1.0'
+        commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'
         owner_id: 36824654
-        repo_id: 211717886
+        repo_id: 212301524
     'dorny/paths-filter@v4.0.1':
         ref: 'v4.0.1'
         commit: 'sha1-fbd0ab8f3e69293af611ebaee6363fc25e6d187d'
         owner_id: 1588572
         repo_id: 265601040
-    'mic92/niks3-action@v1.0.2':
-        ref: 'v1.0.2'
-        commit: 'sha1-a3da573cc4d21634990e5f21391abe55ed49ec46'
+    'mic92/niks3-action@v1.12.0':
+        ref: 'v1.12.0'
+        commit: 'sha1-53fc4d8be8e7f3693e1a6be91eede40590b0d1d2'
         owner_id: 96200
         repo_id: 1234569622
     'nixbuild/nix-quick-install-action@v35':

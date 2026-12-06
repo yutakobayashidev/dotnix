@@ -7,7 +7,6 @@
 - [systems/UM790Pro.md](systems/UM790Pro.md) - NixOS installation guide
 - [systems/ThinkPad-X1-Carbon-Gen13.md](systems/ThinkPad-X1-Carbon-Gen13.md) - NixOS dual-boot installation guide
 - [systems/X870-Steel-Legend-WiFi.md](systems/X870-Steel-Legend-WiFi.md) - NixOS-WSL installation guide
-- [systems/Pi5.md](systems/Pi5.md) - NixOS installation guide for Raspberry Pi 5
 - [systems/M2-MacBook-Air.md](systems/M2-MacBook-Air.md) - nix-darwin installation guide for macOS
 - [systems/Galaxy-S23FE.md](systems/Galaxy-S23FE.md) - nix-on-droid installation guide for Android
 

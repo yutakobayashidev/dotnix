@@ -8,6 +8,9 @@
       ...
     }:
     {
+      # Built by CI together with the hosts, so entering the shell is a download.
+      checks.devShell = config.devShells.default;
+
       devShells = {
         default = pkgs.mkShell {
           packages = [

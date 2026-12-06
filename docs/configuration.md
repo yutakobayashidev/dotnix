@@ -9,7 +9,6 @@
 | ThinkPad X1 Carbon Gen 13 | ThinkPad-X1-Carbon-Gen13   | Mobile development workstation   | NixOS                  | x86_64-linux   | ◎      |
 | X870 Steel Legend WiFi    | X870-Steel-Legend-WiFi     | Gaming and GPU server            | NixOS                  | x86_64-linux   | △      |
 | X870 Steel Legend WiFi    | X870-Steel-Legend-WiFi-WSL | Windows WSL dev environment      | NixOS (WSL)            | x86_64-linux   | ◎      |
-| Pi 5                      | pi5                        | Headless Raspberry Pi 5          | NixOS                  | aarch64-linux  | △      |
 | OCI Ampere A1 VM          | oci-a1                     | Remote ARM builder VM            | NixOS                  | aarch64-linux  | △      |
 | M2 MacBook Air            | M2-MacBook-Air             | macOS laptop workstation         | macOS                  | aarch64-darwin | ◎      |
 | Galaxy S23 FE             | Galaxy-S23FE               | Android nix-on-droid environment | Android (nix-on-droid) | aarch64-linux  | △      |
@@ -106,7 +105,6 @@ flake-module.nix             # Host table and generated system outputs
 │   │   ├── ThinkPad-X1-Carbon-Gen13/   # NixOS laptop host config
 │   │   ├── X870-Steel-Legend-WiFi/   # NixOS desktop host config
 │   │   ├── X870-Steel-Legend-WiFi-WSL/   # NixOS-WSL host config (WSL, locale)
-│   │   ├── pi5/                 # NixOS host config (headless Pi 5)
 │   │   └── oci-a1/              # OCI Ampere A1 NixOS host config (disko, boot, network)
 │   ├── darwin/
 │   │   ├── common.nix           # Shared macOS host imports

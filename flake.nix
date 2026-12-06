@@ -311,9 +311,6 @@
         X870-Steel-Legend-WiFi-WSL = {
           system = "x86_64-linux";
         };
-        pi5 = {
-          system = "aarch64-linux";
-        };
         oci-a1 = {
           system = "aarch64-linux";
         };
