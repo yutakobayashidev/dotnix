@@ -47,17 +47,9 @@
       services = {
         # openbrief.enable = true; # Re-enable with the module import above.
         poweralertd.enable = true;
-        temari = {
-          # Temporarily disabled while the upstream test suite fails.
-          enable = false;
-          workspaces.downloads = {
-            workspaceId = "workspace-1785071330865-1131974-0";
-            configFile = "/home/yuta/.config/temari/config.toml";
-            stateFile = "/home/yuta/.local/state/temari/managed.sqlite3";
-            source = "/home/yuta/Downloads";
-            interval = "1h";
-          };
-        };
+        # Workspaces and the Automatic Organization permission live in Temari's
+        # own records, not here: grant it with `temari -w <dir> auto enable`.
+        temari.enable = false;
         wallpaper.imagePath = "/home/${username}/wallpapers/lycoris-recoil-rain.jpg";
       };
       programs = {
