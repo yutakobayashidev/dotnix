@@ -26,14 +26,6 @@
   };
 
   patches = final: prev: {
-    # keifu 0.3.0 pins libgit2 1.8 in Cargo.lock. The new Cargo setup hook
-    # disables vendoring, but nixpkgs supplies a newer incompatible libgit2.
-    keifu = prev.keifu.overrideAttrs (old: {
-      preBuild = (old.preBuild or "") + ''
-        export LIBGIT2_NO_VENDOR=0
-      '';
-    });
-
     session-tts =
       let
         python = prev.python3;
