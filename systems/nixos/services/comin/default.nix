@@ -8,7 +8,6 @@
 {
   imports = [
     ../../../shared/comin/alloy.nix
-    ../../../shared/comin/package.nix
   ];
 
   services.comin = {
