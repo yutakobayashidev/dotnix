@@ -52,8 +52,7 @@ jobs:
 
   check:
     needs: changes
-    # Temporarily disabled to stop GitHub Actions from running Nix builds.
-    if: ${{ vars.NIX_BUILD_ENABLED == 'true' && !cancelled() && (needs.changes.outputs.nix == 'true' || github.event_name == 'push') }}
+    if: ${{ !cancelled() && (needs.changes.outputs.nix == 'true' || github.event_name == 'push') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -79,8 +78,7 @@ jobs:
 
   build:
     needs: [changes, check]
-    # Temporarily disabled to stop GitHub Actions from running Nix builds.
-    if: ${{ vars.NIX_BUILD_ENABLED == 'true' && !cancelled() && needs.check.result != 'failure' }}
+    if: ${{ !cancelled() && needs.check.result != 'failure' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     permissions:
@@ -114,23 +112,13 @@ jobs:
         run: |
           printf "run\tprivate/var/run\n" | sudo tee -a /etc/synthetic.conf
           /System/Library/Filesystems/apfs.fs/Contents/Resources/apfs.util -t || true
-      - name: Build Nix configurations (linux)
-        if: ${{ needs.check.result == 'success' && startsWith(matrix.os, 'ubuntu') }}
+      # `checks` holds every host's toplevel for the runner's system, so a new
+      # host is built and cached without being listed here. `--skip-cached`
+      # leaves alone whatever a substituter already has.
+      - name: Build and cache checks
+        if: needs.check.result == 'success'
         run: |
-          nix build \
-            .#nixosConfigurations.B450M-Pro4.config.system.build.toplevel \
-            .#nixosConfigurations.UM790-Pro.config.system.build.toplevel \
-            .#nixosConfigurations.X870-Steel-Legend-WiFi.config.system.build.toplevel \
-            .#nixosConfigurations.pi5.config.system.build.toplevel \
-            .#devShells.x86_64-linux.default \
-            .#devShells.aarch64-linux.default \
-            --keep-going --no-link --show-trace \
-            --print-out-paths
-      - name: Build Nix configurations (darwin)
-        if: ${{ needs.check.result == 'success' && matrix.os == 'macos-latest' }}
-        run: |
-          nix build \
-            .#darwinConfigurations.M2-MacBook-Air.system \
-            .#devShells.aarch64-darwin.default \
-            --keep-going --no-link --show-trace \
-            --print-out-paths
+          system="$(nix eval --raw --impure --expr builtins.currentSystem)"
+          nix shell nixpkgs#nix-fast-build --inputs-from . --command \
+            nix-fast-build --skip-cached --flake ".#checks.$system"
+          df -h
