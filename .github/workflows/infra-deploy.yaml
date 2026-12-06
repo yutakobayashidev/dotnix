@@ -156,7 +156,7 @@ jobs:
           retention-days: 1
       - name: Upload encrypted initrd enrollment keys
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'tailscale-initrd' && inputs.mode == 'apply' && inputs.initrd_key_recipient != '' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: tailscale-initrd-keys
           path: ${{ runner.temp }}/tailscale-initrd-keys.age
