@@ -16,6 +16,6 @@ runs:
         name: numtide
         skipPush: true
     - name: Setup niks3
-      uses: Mic92/niks3-action@v1.0.2 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
+      uses: Mic92/niks3-action@v1.12.0 # zizmor: ignore[unpinned-uses] Exact commit enforced by the calling workflows' actions.lock entries.
       with:
         server-url: https://niks3.yutakobayashi.com
