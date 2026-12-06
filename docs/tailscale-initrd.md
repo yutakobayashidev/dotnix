@@ -14,6 +14,25 @@ The 2026-11-21 verification attempt stopped before VM execution because the
 ThinkPad ran out of space while receiving build outputs. The original PR
 reports a successful earlier VM test; that result was not reproduced here.
 
+## Unlock sequence
+
+Each boot enrolls a new node, so the operator signs it before connecting.
+
+```mermaid
+sequenceDiagram
+    participant TP as ThinkPad (operator)
+    participant TS as Tailscale control plane
+    participant IR as B450M-Pro4 initrd
+    IR->>TS: Enroll with the auth key (tag:initrd, new node key)
+    TS-->>IR: Enrolled, but locked out until signed
+    TP->>TS: tailscale lock status (read the new node key)
+    TP->>TS: tailscale lock sign
+    TP->>IR: ssh root@B450M-Pro4-initrd (TCP 22, dedicated key)
+    TP->>IR: Enter the LUKS passphrase
+    IR->>TS: tailscale logout (remove the ephemeral node)
+    Note over IR: Switch root and continue the normal boot
+```
+
 ## ACL policy
 
 Reference: [darkrain42/tailscale-initramfs README at ad789820](https://github.com/darkrain42/tailscale-initramfs/blob/ad789820af435713e93110216f6bfbf7dd308397/README.md).
@@ -26,6 +45,36 @@ The prepared ACL declares `tag:initrd` and asserts outbound isolation plus
 existing operator/CI connectivity. It retains the reference's broad inbound
 policy; it does not claim to restrict inbound access to TCP 22.
 
+```mermaid
+flowchart LR
+  subgraph FULL["Sources with full access"]
+    M["Owner devices<br/>autogroup:member"]
+    S["tag:server"]
+    C["tag:ci"]
+  end
+  V["muse-vm"]
+  subgraph NET["Tailnet destinations"]
+    B["B450M-Pro4"]
+    U["UM790-Pro"]
+    I["tag:initrd<br/>B450M-Pro4 during boot"]
+  end
+  FULL -->|"all ports"| NET
+  V -->|"53, 443, 18995"| B
+  V -->|"443, 8888"| U
+  I --x|"no grant"| B
+  I --x|"no grant"| U
+```
+
+Grants only allow, and unmatched traffic is dropped. No grant names
+`tag:initrd` as a source, so the boot node accepts connections and replies to
+them but cannot start one. The `ssh` section governs Tailscale SSH for
+`tag:server` and does not apply to the boot node's OpenSSH daemon.
+
+The `thinkpad` entry in `hosts` is an alias for the operator device's tailnet
+IP. Policy tests document users, groups, tags and hosts as sources, not
+autogroups, so the operator assertion uses that alias. It grants nothing; update
+it if the device is re-enrolled with a different IP.
+
 Use `tag:initrd` alone for this host's boot environment. Do not also assign
 `tag:server` or `tag:ci`: both are allowed to initiate arbitrary connections
 by [our policy](../infra/tailscale/acl.tf). Add the tag owner through that
@@ -37,7 +86,7 @@ those source identities. Therefore the reference's outbound isolation can
 be implemented without removing existing broad destination grants. Replies
 to allowed inbound connections remain possible.
 
-Restricting *inbound* access to designated operators on TCP 22 is a separate
+Restricting _inbound_ access to designated operators on TCP 22 is a separate
 change: replace the broad destination grants with explicit destinations that
 exclude initrd, then grant operator access to initrd. Adding a narrower grant
 does not override an existing broad grant. Preserve current server, CI,
@@ -74,10 +123,10 @@ and the stage-2 NixOS key must not be reused for initrd.
 [Tailnet Lock](https://tailscale.com/docs/features/tailnet-lock) needs a
 signature for each newly enrolled node. There are two deployment choices:
 
-| Choice | Boot operation | Secret stored in initrd |
-| --- | --- | --- |
-| Sign each new node from a trusted operator machine | Verify the new node's identity and sign it before SSH | Unsigned enrollment key |
-| Use a pre-signed enrollment key | Automatic enrollment with no per-boot operator signature | Enrollment key containing a trusted signing private key |
+| Choice                                             | Boot operation                                           | Secret stored in initrd                                 |
+| -------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| Sign each new node from a trusted operator machine | Verify the new node's identity and sign it before SSH    | Unsigned enrollment key                                 |
+| Use a pre-signed enrollment key                    | Automatic enrollment with no per-boot operator signature | Enrollment key containing a trusted signing private key |
 
 For manual signing, establish how the operator will obtain and verify the new
 node key while that node is blocked. Do not blindly sign by a reused hostname.
@@ -151,13 +200,13 @@ No automatic rotation timer is deployed by this preparation PR.
 
 Prepared on 2026-11-21:
 
-| Item | Persistent location / identity |
-| --- | --- |
-| B450M-Pro4 host private key | `/persist/etc/ssh/initrd_ssh_host_ed25519_key`, root-owned, mode 0600 |
-| Verified host fingerprint | `SHA256:V59EwyxRdS4dFMhVftoL6Lyf+mrD9NHNjx/J735/VRI` |
-| ThinkPad operator private key | `~/.ssh/initrd_b450m_ed25519`, mode 0600, no passphrase |
-| Operator public fingerprint | `SHA256:RbNZeZF/kvyNwK+CacKK8Vq0QT1OPyK7DzWsV7LbvXg` |
-| Pinned host public key | `~/.ssh/known_hosts_b450m_initrd`, host alias `B450M-Pro4-initrd` |
+| Item                          | Persistent location / identity                                        |
+| ----------------------------- | --------------------------------------------------------------------- |
+| B450M-Pro4 host private key   | `/persist/etc/ssh/initrd_ssh_host_ed25519_key`, root-owned, mode 0600 |
+| Verified host fingerprint     | `SHA256:V59EwyxRdS4dFMhVftoL6Lyf+mrD9NHNjx/J735/VRI`                  |
+| ThinkPad operator private key | `~/.ssh/initrd_b450m_ed25519`, mode 0600, no passphrase               |
+| Operator public fingerprint   | `SHA256:RbNZeZF/kvyNwK+CacKK8Vq0QT1OPyK7DzWsV7LbvXg`                  |
+| Pinned host public key        | `~/.ssh/known_hosts_b450m_initrd`, host alias `B450M-Pro4-initrd`     |
 
 The operator public key and `r8169` driver are staged in the B450M-Pro4 host
 configuration with `enable = false`. Both private keys were generated at their
@@ -176,7 +225,6 @@ ssh -t -i ~/.ssh/initrd_b450m_ed25519 \
   -o HostKeyAlias=B450M-Pro4-initrd \
   root@B450M-Pro4-initrd systemd-tty-ask-password-agent
 ```
-
 
 The server identity is the initrd SSH host key. Generate it once **on B450M-Pro4**
 at its final persistent destination; do not reuse the stage-2 host key or
