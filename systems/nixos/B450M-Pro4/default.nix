@@ -70,8 +70,7 @@
       network.enable = true;
     };
     services.tailscale.initrd = {
-      # Enable only after provisioning the auth key and validating Tailnet Lock.
-      enable = false;
+      enable = true;
       kernelModules = [ "r8169" ];
       authorizedKeys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABdpbq18WuxHl3bigJsx7haTUvzufUa/9TKcuTBjn8g yuta-initrd-unlock"
