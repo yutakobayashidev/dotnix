@@ -1923,11 +1923,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
-        "owner": "NixOS",
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "github"
       },
       "original": {
@@ -2121,23 +2121,6 @@
       "original": {
         "owner": "yutakobayashidev",
         "repo": "nur-packages",
-        "type": "github"
-      }
-    },
-    "omniroute-nixpkgs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794054840,
-        "narHash": "sha256-SvG/ckXuNIg3zpvAhw5DcykxHfl9sSNLkWACBFZ21g4=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "682096be7038a86337aafa8d213aa3364d204f9f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "682096be7038a86337aafa8d213aa3364d204f9f",
         "type": "github"
       }
     },
@@ -2362,7 +2345,6 @@
         "nixtopsy": "nixtopsy",
         "noren": "noren",
         "nur-packages": "nur-packages_2",
-        "omniroute-nixpkgs": "omniroute-nixpkgs",
         "onepassword-shell-plugins": "onepassword-shell-plugins",
         "openai-secure-tunnel-nix": "openai-secure-tunnel-nix",
         "openbrief": "openbrief",
