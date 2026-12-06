@@ -93,31 +93,20 @@ runs:
         # Function to get package versions from a flake
         get_package_versions() {
           local flake_ref="$1"
-          local packages=""
 
           case "$INPUT_NAME" in
-            llm-agents)
-              packages="claude-code ccusage codex opencode vibe-kanban"
-              ;;
+            llm-agents) ;;
             *)
               echo ""
               return
               ;;
           esac
 
-          local versions=""
-          for pkg in $packages; do
-            local version
-            version=$(nix eval --raw "${flake_ref}#packages.x86_64-linux.${pkg}.version" 2>/dev/null || echo "")
-            if [ -n "$version" ]; then
-              if [ -n "$versions" ]; then
-                versions="${versions}, ${pkg}=${version}"
-              else
-                versions="${pkg}=${version}"
-              fi
-            fi
-          done
-          echo "$versions"
+          # Every package of the flake, in one evaluation: "name=version, ...".
+          nix eval --json "${flake_ref}#packages.x86_64-linux" \
+            --apply 'ps: builtins.mapAttrs (_: p: p.version or null) ps' 2>/dev/null |
+            jq -r 'to_entries | map(select(.value != null) | "\(.key)=\(.value)") | join(", ")' ||
+            echo ""
         }
 
         # Get current package versions for special inputs
@@ -304,7 +293,14 @@ runs:
 
         # Build PR title
         if [ -n "$PKG_VERSION_DIFF" ]; then
-          pr_title="flake.lock: update ${INPUT_NAME} (${PKG_VERSION_DIFF})"
+          # Every changed package is listed in the body; the title names three.
+          IFS=',' read -ra changes <<< "$PKG_VERSION_DIFF"
+          if [ "${#changes[@]}" -gt 3 ]; then
+            shown="$(printf '%s,' "${changes[@]:0:3}")"
+            pr_title="flake.lock: update ${INPUT_NAME} (${shown%,}, +$((${#changes[@]} - 3)) more)"
+          else
+            pr_title="flake.lock: update ${INPUT_NAME} (${PKG_VERSION_DIFF})"
+          fi
         else
           pr_title="flake.lock: update ${INPUT_NAME} to ${NEW_VERSION}"
         fi
@@ -343,12 +339,10 @@ runs:
           for key in "${!new_versions[@]}"; do
             old_val="${old_versions[$key]:-N/A}"
             new_val="${new_versions[$key]}"
+            # Only changed packages: the flake has a few hundred.
             if [ "$old_val" != "$new_val" ]; then
               pkg_versions_section="${pkg_versions_section}
         | ${key} | \`${old_val}\` | \`${new_val}\` :arrow_up: |"
-            else
-              pkg_versions_section="${pkg_versions_section}
-        | ${key} | \`${old_val}\` | \`${new_val}\` |"
             fi
           done
         fi
