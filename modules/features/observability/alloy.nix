@@ -42,6 +42,10 @@ in
     // {
       config = lib.mkIf cfg.enable {
         services.alloy.enable = true;
+        # The upstream check runs `alloy validate` without --stability.level,
+        # so it rejects experimental components this module allows. The check
+        # below covers the same files with the configured level.
+        services.alloy.checkConfig = false;
         system.checks = [
           (pkgs.runCommand "alloy-config-check" { } ''
             ${lib.getExe pkgs.grafana-alloy} validate --stability.level=${cfg.stabilityLevel} ${
