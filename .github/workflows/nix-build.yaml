@@ -105,6 +105,25 @@ jobs:
             /usr/local/lib/node_modules \
             /usr/local/share/powershell || true
           df -h
+      # Four desktop hosts do not fit in the roughly 14 GB a Linux runner has
+      # free: the first run lost its runner an hour in. Drop the bundled
+      # toolchains, and put the store on the larger /mnt disk where there is one.
+      - name: Free disk space (linux)
+        if: needs.check.result == 'success' && startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /usr/local/.ghcup \
+            /opt/ghc \
+            /opt/hostedtoolcache \
+            /usr/share/swift || true
+          sudo docker image prune --all --force || true
+          if mountpoint --quiet /mnt; then
+            sudo mkdir -p /mnt/nix /nix
+            sudo mount --bind /mnt/nix /nix
+          fi
+          df -h
       - uses: $/.github/actions/setup-nix
         if: needs.check.result == 'success'
       - name: Create /run for darwin
