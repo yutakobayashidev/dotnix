@@ -14,11 +14,6 @@ preparing the boot entry does not reboot the host.
 B450M's Comin build timeout is two hours, allowing remote source builds and
 dependency tests to finish instead of cancelling them after the default 30 minutes.
 
-The shared Comin package preserves pending generations when an older evaluation
-or build is cancelled. Without this patch, generation garbage collection can
-remove a newly fetched commit before its evaluation starts. The package runs
-store and builder regression tests during its build.
-
 The n8n service builds its pnpm dependency store from the registry. Substitution
 is disabled for that dependency only because the available 2.2 GB uncompressed
 cache archive failed during HTTP/2 downloads on B450M.
