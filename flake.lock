@@ -1430,11 +1430,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796222259,
-        "narHash": "sha256-RSruHcAbQRgHemTtvEZA18XRn2sk4aFa7SwTJaT0C/c=",
+        "lastModified": 1796295223,
+        "narHash": "sha256-dDbBfzMGDK8IRuhceNtr4N3dpwTJpoGb76tsmVlznG0=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "c456a529bb2c3af6540257dbb1e56228dd5bdaeb",
+        "rev": "769380360cbe3afb6a87b33ee67dc2e0acac9fed",
         "type": "github"
       },
       "original": {
