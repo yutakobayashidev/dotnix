@@ -121,9 +121,16 @@ jobs:
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
           # One evaluation worker: the default of one per core let four of
           # them hold up to 4 GB each on a 16 GB runner while a host was
-          # already building, and the runner was shut down mid-run.
+          # already building, and the runner was shut down mid-run. That one
+          # worker needs more than the default 4 GB, which a single host
+          # exceeds; macOS runners have 7 GB in total.
+          case "$system" in
+            *-darwin) eval_memory=6144 ;;
+            *) eval_memory=8192 ;;
+          esac
           nix shell nixpkgs#nix-fast-build --inputs-from . --command \
-            nix-fast-build --skip-cached --eval-workers 1 --flake ".#checks.$system"
+            nix-fast-build --skip-cached --eval-workers 1 \
+            --eval-max-memory-size "$eval_memory" --flake ".#checks.$system"
           df -h
 
   # The one check the ruleset on main requires. `build` is a matrix: its check
