@@ -105,25 +105,6 @@ jobs:
             /usr/local/lib/node_modules \
             /usr/local/share/powershell || true
           df -h
-      # Four desktop hosts do not fit in the roughly 14 GB a Linux runner has
-      # free: the first run lost its runner an hour in. Drop the bundled
-      # toolchains, and put the store on the larger /mnt disk where there is one.
-      - name: Free disk space (linux)
-        if: needs.check.result == 'success' && startsWith(matrix.os, 'ubuntu')
-        run: |
-          sudo rm -rf \
-            /usr/share/dotnet \
-            /usr/local/lib/android \
-            /usr/local/.ghcup \
-            /opt/ghc \
-            /opt/hostedtoolcache \
-            /usr/share/swift || true
-          sudo docker image prune --all --force || true
-          if mountpoint --quiet /mnt; then
-            sudo mkdir -p /mnt/nix /nix
-            sudo mount --bind /mnt/nix /nix
-          fi
-          df -h
       - uses: $/.github/actions/setup-nix
         if: needs.check.result == 'success'
       - name: Create /run for darwin
@@ -138,8 +119,11 @@ jobs:
         if: needs.check.result == 'success'
         run: |
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
+          # One evaluation worker: the default of one per core let four of
+          # them hold up to 4 GB each on a 16 GB runner while a host was
+          # already building, and the runner was shut down mid-run.
           nix shell nixpkgs#nix-fast-build --inputs-from . --command \
-            nix-fast-build --skip-cached --flake ".#checks.$system"
+            nix-fast-build --skip-cached --eval-workers 1 --flake ".#checks.$system"
           df -h
 
   # The one check the ruleset on main requires. `build` is a matrix: its check
