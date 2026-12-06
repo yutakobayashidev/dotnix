@@ -136,6 +136,8 @@ jobs:
           df -h
       - uses: $/.github/actions/setup-nix
         if: needs.check.result == 'success'
+        with:
+          multi-user: 'true'
       - name: Create /run for darwin
         if: needs.check.result == 'success' && matrix.os == 'macos-latest'
         run: |
