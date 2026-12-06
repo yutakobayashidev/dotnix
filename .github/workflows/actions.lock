@@ -33,12 +33,6 @@ workflows:
         - 'nixbuild/nix-quick-install-action@v35'
     '.github/workflows/update-flake-frequent.yaml': []
     '.github/workflows/update-flake.yaml': []
-    '.github/workflows/update-overlays.yaml':
-        - 'actions/checkout@v7.0.0'
-        - 'cachix/cachix-action@v17'
-        - 'mic92/niks3-action@v1.0.2'
-        - 'nixbuild/nix-quick-install-action@v35'
-        - 'octo-sts/action@v1.1.1'
 dependencies:
     'actions/checkout@v7.0.0':
         ref: 'v7.0.0'
