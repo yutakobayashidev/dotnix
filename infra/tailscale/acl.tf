@@ -5,7 +5,10 @@ resource "tailscale_acl" "main" {
   // this repository, so it has no Terraform-managed device entry or tag.
   // Its tailnet IP is the stable handle available today.
   "hosts": {
-    "muse-vm": "100.83.176.125"
+    "muse-vm": "100.83.176.125",
+    // The untagged operator device that signs and unlocks the boot node.
+    // Policy tests accept a host as "src" but not an autogroup.
+    "thinkpad": "100.97.60.85"
   },
 
   "tagOwners": {
@@ -46,7 +49,7 @@ resource "tailscale_acl" "main" {
       ]
     },
     {"src": "tag:initrd", "proto": "udp", "deny": ["100.111.109.43:53", "192.168.0.1:53"]},
-    {"src": "autogroup:member", "accept": ["tag:initrd:22", "tag:server:22"]},
+    {"src": "thinkpad", "accept": ["tag:initrd:22", "tag:server:22"]},
     {"src": "tag:ci", "accept": ["100.111.109.43:443", "100.91.91.87:443"]}
   ],
 

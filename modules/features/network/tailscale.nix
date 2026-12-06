@@ -176,6 +176,10 @@ _:
                     # so a local passphrase still boots without network.
                     Type = "simple";
                     RemainAfterExit = true;
+                    # The uplink may return later than this host after a power
+                    # outage; keep trying instead of giving up after one timeout.
+                    Restart = "on-failure";
+                    RestartSec = 10;
                     ExecStart =
                       lib.concatStringsSep " " [
                         "${tailscale}/bin/tailscale up"
