@@ -122,3 +122,27 @@ jobs:
           nix shell nixpkgs#nix-fast-build --inputs-from . --command \
             nix-fast-build --skip-cached --flake ".#checks.$system"
           df -h
+
+  # The one check the ruleset on main requires. `build` is a matrix: its check
+  # names change with the matrix and are missing whenever the build is
+  # skipped, so a pull request that required them could wait forever.
+  build-gate:
+    needs: [changes, check, build]
+    if: always()
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail unless every job passed or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *)
+                echo "::error::a job this gate waits for ended with: $result"
+                exit 1
+                ;;
+            esac
+          done
