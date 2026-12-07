@@ -2761,11 +2761,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796108211,
-        "narHash": "sha256-5uHeQcemo0vHPhfpXACtjsFON4BmqfJz6EoGHUE+VZg=",
+        "lastModified": 1796367405,
+        "narHash": "sha256-KuvixzJ/9px5iHNHk+Ax+H2o4rEDT6MDFI/h+ym/DdU=",
         "owner": "yutakobayashidev",
         "repo": "temari",
-        "rev": "1ec02936cfeec015a57550c69d779f810d376f2b",
+        "rev": "f85dc8458b1e4ba58aeb5ebb95c11fc915037910",
         "type": "github"
       },
       "original": {
