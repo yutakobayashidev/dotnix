@@ -69,24 +69,26 @@
       development.enable = true;
       network.enable = true;
     };
-    services.tailscale.initrd = {
-      enable = true;
-      kernelModules = [ "r8169" ];
-      authorizedKeys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABdpbq18WuxHl3bigJsx7haTUvzufUa/9TKcuTBjn8g yuta-initrd-unlock"
-      ];
-    };
-    services.livesync-backup = {
-      enable = true;
-      repository = "s3:https://8b50ea3379fb9efb39ecef76cfcaa04a.r2.cloudflarestorage.com/restic-backup/${config.networking.hostName}/livesync";
-      settingsFile = config.sops.secrets.livesync-backup-settings.path;
-      passwordFile = config.sops.secrets.livesync-backup-password.path;
-      environmentFile = config.sops.secrets.restic-r2-credentials.path;
-    };
-    services.cloudflared-tunnel = {
-      enable = true;
-      id = "3e1ff621-e8bf-47d1-b095-4b5c15eec63c";
-      credentialsFile = config.sops.secrets.cloudflared-tunnel.path;
+    services = {
+      tailscale.initrd = {
+        enable = true;
+        kernelModules = [ "r8169" ];
+        authorizedKeys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABdpbq18WuxHl3bigJsx7haTUvzufUa/9TKcuTBjn8g yuta-initrd-unlock"
+        ];
+      };
+      livesync-backup = {
+        enable = true;
+        repository = "s3:https://8b50ea3379fb9efb39ecef76cfcaa04a.r2.cloudflarestorage.com/restic-backup/${config.networking.hostName}/livesync";
+        settingsFile = config.sops.secrets.livesync-backup-settings.path;
+        passwordFile = config.sops.secrets.livesync-backup-password.path;
+        environmentFile = config.sops.secrets.restic-r2-credentials.path;
+      };
+      cloudflared-tunnel = {
+        enable = true;
+        id = "3e1ff621-e8bf-47d1-b095-4b5c15eec63c";
+        credentialsFile = config.sops.secrets.cloudflared-tunnel.path;
+      };
     };
   };
 
