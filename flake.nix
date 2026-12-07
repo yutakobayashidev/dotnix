@@ -48,7 +48,6 @@
     niks3 = {
       url = "github:Mic92/niks3";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
@@ -127,7 +126,6 @@
     };
     temari = {
       url = "github:yutakobayashidev/temari";
-      inputs.agent-skills-nix.follows = "agent-skills";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     codex-limit-auto-reset = {
