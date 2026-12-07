@@ -16,6 +16,7 @@ import ../../lib/mkProfile.nix { inherit lib; } {
         amp.enable = lib.mkDefault true;
         agent-browser.enable = lib.mkDefault true;
         agent-skills.enable = lib.mkDefault true;
+        antigravity-cli.enable = lib.mkDefault true;
         ast-grep.enable = lib.mkDefault true;
         before-and-after.enable = lib.mkDefault true;
         repiq.enable = lib.mkDefault true;
