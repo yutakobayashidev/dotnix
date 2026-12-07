@@ -17,7 +17,6 @@
     brews = [
       "blacktop/tap/ipsw"
       "mas"
-      "trasta298/tap/keifu"
       "matthart1983/tap/netwatch"
       "Arthur-Ficial/tap/bgbgone"
 

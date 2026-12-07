@@ -37,7 +37,7 @@ those source identities. Therefore the reference's outbound isolation can
 be implemented without removing existing broad destination grants. Replies
 to allowed inbound connections remain possible.
 
-Restricting *inbound* access to designated operators on TCP 22 is a separate
+Restricting _inbound_ access to designated operators on TCP 22 is a separate
 change: replace the broad destination grants with explicit destinations that
 exclude initrd, then grant operator access to initrd. Adding a narrower grant
 does not override an existing broad grant. Preserve current server, CI,
@@ -74,10 +74,10 @@ and the stage-2 NixOS key must not be reused for initrd.
 [Tailnet Lock](https://tailscale.com/docs/features/tailnet-lock) needs a
 signature for each newly enrolled node. There are two deployment choices:
 
-| Choice | Boot operation | Secret stored in initrd |
-| --- | --- | --- |
-| Sign each new node from a trusted operator machine | Verify the new node's identity and sign it before SSH | Unsigned enrollment key |
-| Use a pre-signed enrollment key | Automatic enrollment with no per-boot operator signature | Enrollment key containing a trusted signing private key |
+| Choice                                             | Boot operation                                           | Secret stored in initrd                                 |
+| -------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| Sign each new node from a trusted operator machine | Verify the new node's identity and sign it before SSH    | Unsigned enrollment key                                 |
+| Use a pre-signed enrollment key                    | Automatic enrollment with no per-boot operator signature | Enrollment key containing a trusted signing private key |
 
 For manual signing, establish how the operator will obtain and verify the new
 node key while that node is blocked. Do not blindly sign by a reused hostname.
@@ -151,13 +151,13 @@ No automatic rotation timer is deployed by this preparation PR.
 
 Prepared on 2026-11-21:
 
-| Item | Persistent location / identity |
-| --- | --- |
-| B450M-Pro4 host private key | `/persist/etc/ssh/initrd_ssh_host_ed25519_key`, root-owned, mode 0600 |
-| Verified host fingerprint | `SHA256:V59EwyxRdS4dFMhVftoL6Lyf+mrD9NHNjx/J735/VRI` |
-| ThinkPad operator private key | `~/.ssh/initrd_b450m_ed25519`, mode 0600, no passphrase |
-| Operator public fingerprint | `SHA256:RbNZeZF/kvyNwK+CacKK8Vq0QT1OPyK7DzWsV7LbvXg` |
-| Pinned host public key | `~/.ssh/known_hosts_b450m_initrd`, host alias `B450M-Pro4-initrd` |
+| Item                          | Persistent location / identity                                        |
+| ----------------------------- | --------------------------------------------------------------------- |
+| B450M-Pro4 host private key   | `/persist/etc/ssh/initrd_ssh_host_ed25519_key`, root-owned, mode 0600 |
+| Verified host fingerprint     | `SHA256:V59EwyxRdS4dFMhVftoL6Lyf+mrD9NHNjx/J735/VRI`                  |
+| ThinkPad operator private key | `~/.ssh/initrd_b450m_ed25519`, mode 0600, no passphrase               |
+| Operator public fingerprint   | `SHA256:RbNZeZF/kvyNwK+CacKK8Vq0QT1OPyK7DzWsV7LbvXg`                  |
+| Pinned host public key        | `~/.ssh/known_hosts_b450m_initrd`, host alias `B450M-Pro4-initrd`     |
 
 The operator public key and `r8169` driver are staged in the B450M-Pro4 host
 configuration with `enable = false`. Both private keys were generated at their
@@ -176,7 +176,6 @@ ssh -t -i ~/.ssh/initrd_b450m_ed25519 \
   -o HostKeyAlias=B450M-Pro4-initrd \
   root@B450M-Pro4-initrd systemd-tty-ask-password-agent
 ```
-
 
 The server identity is the initrd SSH host key. Generate it once **on B450M-Pro4**
 at its final persistent destination; do not reuse the stage-2 host key or

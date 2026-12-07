@@ -48,7 +48,6 @@
     niks3 = {
       url = "github:Mic92/niks3";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
@@ -127,7 +126,6 @@
     };
     temari = {
       url = "github:yutakobayashidev/temari";
-      inputs.agent-skills-nix.follows = "agent-skills";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     codex-limit-auto-reset = {
@@ -259,6 +257,8 @@
       "https://vicinae.cachix.org"
       "https://niri.cachix.org"
       "https://cache.nixos-cuda.org"
+      # CachyOS kernels for X870-Steel-Legend-WiFi, built by nix-cachyos-kernel's Hydra.
+      "https://cache.lantian.pub/lantian"
     ];
     extra-trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -270,6 +270,7 @@
       "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
       "niri.cachix.org-1:Wv0UzwLBOfMIiQRtEPf50VzM2g0R0u1uJj59y/v68cM="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
   };
 
@@ -310,9 +311,6 @@
         };
         X870-Steel-Legend-WiFi-WSL = {
           system = "x86_64-linux";
-        };
-        pi5 = {
-          system = "aarch64-linux";
         };
         oci-a1 = {
           system = "aarch64-linux";
