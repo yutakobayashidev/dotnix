@@ -15,6 +15,7 @@
       blender
       bs-manager
       davinci-resolve
+      dmmgameplayerfastlauncher
       lmstudio
       lutris
       modrinth-app
