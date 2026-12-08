@@ -29,6 +29,7 @@
   };
   my = {
     nix.remoteBuild.builder.enable = true;
+    services.waydroid.enable = true;
     profiles = {
       base.enable = true;
       communication.enable = true;
