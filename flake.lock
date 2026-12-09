@@ -1049,11 +1049,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796491250,
-        "narHash": "sha256-zMzlmzL2IZNQxYCIrEyB/pBDDNAeTMYZ9K0MY40z49w=",
+        "lastModified": 1796585493,
+        "narHash": "sha256-BkAWgkeqvWVSRVUJL89/wNuIZHBt6HQCRbQ4Ie2CYIA=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "981d97ede89230d89631989f989d5dc0653fa410",
+        "rev": "a9994c56650480a17dd16d448819010c86a986d9",
         "type": "github"
       },
       "original": {
