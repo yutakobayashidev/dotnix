@@ -53,8 +53,9 @@ does not replay saved conversations or backfill historical usage. Helper calls
 such as session titles and compaction are included. The usage coverage panel
 shows how many calls reported token usage; failed requests may omit it. No
 cost is inferred for subscription providers. No prompts, responses, tool
-arguments, errors, session IDs or credentials are exported. This does not
-enable dsh's separate session-history/feedback telemetry exporter.
+arguments, errors, session IDs or credentials are exported. The managed `dsh`
+wrapper sets `DSH_TELEMETRY_DISABLED=1`, so dsh's separate
+session-history/feedback exporter to DeepSeek's collector stays disabled.
 
 Cumulative samples are sent every 10 seconds and on clean disposal. A
 collector outage does not interrupt a call; a later sample can recover counts

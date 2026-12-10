@@ -47,18 +47,20 @@ _:
           [ "${pkgs.llm-agents.dsh}/bin/dsh" (toString telemetryPatch) ]
           (builtins.readFile ./launcher.sh)
       );
-      package =
-        if cfg.telemetry.enable then
-          pkgs.symlinkJoin {
-            name = "dsh-with-metrics";
-            paths = [ pkgs.llm-agents.dsh ];
-            postBuild = ''
-              rm $out/bin/dsh
-              ln -s ${launcher} $out/bin/dsh
-            '';
-          }
-        else
-          pkgs.llm-agents.dsh;
+      # Any non-empty DSH_TELEMETRY_DISABLED disables the upstream
+      # session-telemetry-otel row, which uploads Session logs to DeepSeek's
+      # collector after feedback. The local metrics plugin is unaffected.
+      package = pkgs.symlinkJoin {
+        name = "dsh-wrapped";
+        paths = [ pkgs.llm-agents.dsh ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          rm $out/bin/dsh
+          makeWrapper ${
+            if cfg.telemetry.enable then launcher else "${pkgs.llm-agents.dsh}/bin/dsh"
+          } $out/bin/dsh --set DSH_TELEMETRY_DISABLED 1
+        '';
+      };
       autoAuth = import ./auto-auth.nix { inherit config lib pkgs; };
       webPatch = (pkgs.formats.yaml { }).generate "dsh-web-providers.yml" (
         lib.mapAttrsToList (id: config: { inherit id config; }) cfg.web.settings
