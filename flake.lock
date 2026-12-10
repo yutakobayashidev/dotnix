@@ -2912,11 +2912,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1795996958,
-        "narHash": "sha256-xNwcEYZtbyh+/p16qhOP6qAB81zMY/vBvOnJ0bXl25g=",
+        "lastModified": 1796601642,
+        "narHash": "sha256-a5636VmGXqWA1D3AjsU8pviI5+PmyG3fTvWJVx3Yvnw=",
         "owner": "skanehira",
         "repo": "version-lsp",
-        "rev": "ac0de58bb346f0784a7d9433f6a4c90f31daac29",
+        "rev": "762c38e122e2e3886672e2c9d44f8a0f1c79733a",
         "type": "github"
       },
       "original": {
