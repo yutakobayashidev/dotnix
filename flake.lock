@@ -1562,11 +1562,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796527335,
-        "narHash": "sha256-Rm78Xg8uAbHGutz+Xkp3BO2aXVQmdXxsSjdGOxL+cbU=",
+        "lastModified": 1796685562,
+        "narHash": "sha256-yF6sjmJyH7bL8HLkgRztPQp8bTrcq29MgvU2Dym+Yqg=",
         "owner": "openclaw",
         "repo": "nix-openclaw-tools",
-        "rev": "b38c19eb85a021f40ad28c9848b68070f551d036",
+        "rev": "8587ec11065675f925d8d008312d47f6a765acd8",
         "type": "github"
       },
       "original": {
