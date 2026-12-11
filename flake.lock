@@ -2434,11 +2434,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1796466421,
-        "narHash": "sha256-INKS/ZtvjXLYYer6IiYuZWTOlThOO5mYU5YprZkA4jc=",
+        "lastModified": 1796551691,
+        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3c1261f35bbe790053bfd44c4878ff968f70842e",
+        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
         "type": "github"
       },
       "original": {
@@ -2492,11 +2492,11 @@
     "rustowl": {
       "flake": false,
       "locked": {
-        "lastModified": 1795355520,
-        "narHash": "sha256-9UIlxFqHkceO9pN7b6J3pylHMreiWF8vIOLvUKPj/qM=",
+        "lastModified": 1796546377,
+        "narHash": "sha256-drjTUGOl/FXwGxIBFWHRFMT0+A6mpEJ0L+/h55a6T7I=",
         "owner": "cordx56",
         "repo": "rustowl",
-        "rev": "cd9218decc365fa39cb8356151f20fa420e0cd44",
+        "rev": "77d3a83d87cdc89187e7c04cc11a30eb12c0196d",
         "type": "github"
       },
       "original": {
@@ -2514,11 +2514,11 @@
         "rustowl": "rustowl"
       },
       "locked": {
-        "lastModified": 1796535067,
-        "narHash": "sha256-58ieU6dcefPWDFLkSiAeyRJF3xVj9FP8Bvy+J5ytOi0=",
+        "lastModified": 1796623099,
+        "narHash": "sha256-VmVT6Uk2OIP7c7tYGKmFWO5VXmgQwBHjqbc/vQmIkuc=",
         "owner": "nix-community",
         "repo": "rustowl-flake",
-        "rev": "528437e1201381729063922486665e4172df0407",
+        "rev": "a4749971598b24931df20eee27b31ad5d1593f6a",
         "type": "github"
       },
       "original": {
