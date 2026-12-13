@@ -2665,11 +2665,11 @@
         "std": "std"
       },
       "locked": {
-        "lastModified": 1796561902,
-        "narHash": "sha256-soTVCJGcvWB4Gvt9lqQ3J2f67lbUQ1+GWfalxsp5CIs=",
+        "lastModified": 1796934214,
+        "narHash": "sha256-WEk6s95qBSCRuWqSELzRuKeIMk6Z1MuKZpOLHugk4bA=",
         "owner": "Daaboulex",
         "repo": "streamcontroller-nix",
-        "rev": "cc7ffa7237228b8425d03a6ddad827f370d36b0b",
+        "rev": "efffaa2ade539453a753a82d1d41b018e81b03d3",
         "type": "github"
       },
       "original": {
