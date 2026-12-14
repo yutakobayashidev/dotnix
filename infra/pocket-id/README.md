@@ -60,7 +60,7 @@ remains available in the application configurations during migration.
 ### LiveSync Workers
 
 The confidential `livesync-workers` client uses PKCE and the exact callback
-`https://livesync-workers.yutakobayashi.workers.dev/login/callback`. It is
+`https://livesync-workers.yutakobayashi.workers.dev/-/login/callback`. It is
 independent of any Cloudflare Access client. Its secret is managed under
 `client-secrets.livesync-workers` in `secrets/pocket-id-oidc.yaml`. Keep that
 value in sync with the matching key in `POCKETID_CLIENT_SECRETS` and the

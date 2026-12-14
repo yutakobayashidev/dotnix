@@ -74,8 +74,8 @@ locals {
     }
     livesync-workers = {
       name          = "LiveSync Workers"
-      launch_url    = "https://livesync-workers.yutakobayashi.workers.dev"
-      callback_urls = ["https://livesync-workers.yutakobayashi.workers.dev/login/callback"]
+      launch_url    = "https://livesync-workers.yutakobayashi.workers.dev/-/"
+      callback_urls = ["https://livesync-workers.yutakobayashi.workers.dev/-/login/callback"]
       pkce_enabled  = true
     }
   }
