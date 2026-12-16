@@ -1316,11 +1316,11 @@
     "moonbit-overlay": {
       "flake": false,
       "locked": {
-        "lastModified": 1797011384,
-        "narHash": "sha256-re+GQBAfJm4esouLWjExNbwP8wxPGC6Y6yxoga9P2d4=",
+        "lastModified": 1797093688,
+        "narHash": "sha256-9ZTg2QRUv1DMSvTL1h3U0NoJdOurTQpyo1ckJUbiWfY=",
         "owner": "moonbit-community",
         "repo": "moonbit-overlay",
-        "rev": "8ecc89cd07c9bfaceac73214521f008b6a8b1aab",
+        "rev": "7019bb8f6cc866be9c7ea0e2e1c87bd01cc8426c",
         "type": "github"
       },
       "original": {
