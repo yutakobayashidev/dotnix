@@ -1300,11 +1300,11 @@
         "spectrum": "spectrum"
       },
       "locked": {
-        "lastModified": 1796148669,
-        "narHash": "sha256-fFQUHk4pH4UgU3KfdW5+FxER3kft7UjLhJDoO3Me0RA=",
+        "lastModified": 1796902219,
+        "narHash": "sha256-YcLQPb9a/jC4iJOootayWkBqx9EHpZ22JErGHF6P/1E=",
         "owner": "astro",
         "repo": "microvm.nix",
-        "rev": "b3d2faec8b67921d5ddbd424c52bef040f5d17d7",
+        "rev": "9c601928d69edff38ce661a440499afa1ce98eff",
         "type": "github"
       },
       "original": {
