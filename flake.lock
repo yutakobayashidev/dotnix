@@ -1426,11 +1426,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797161863,
-        "narHash": "sha256-SdU657HaN9nQ1IRVHeweSjaFXODUa/+FkqB1Fi2Oxfw=",
+        "lastModified": 1797294600,
+        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "2c410ed8bfe5fc6efd1483f31e83102134c29bde",
+        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
         "type": "github"
       },
       "original": {
