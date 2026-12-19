@@ -2010,11 +2010,11 @@
     },
     "nixtopsy": {
       "locked": {
-        "lastModified": 1795426408,
-        "narHash": "sha256-RH4EUjl0wx+VIzRy6zamLsNzfh+73fCm68OuKf4cdsM=",
+        "lastModified": 1797381449,
+        "narHash": "sha256-zwe/5C0WkPVClAliR+HmKQOLiNAkjjEB/Cfr4fJORsw=",
         "owner": "amaanq",
         "repo": "nixtopsy",
-        "rev": "3517742d58366babf3aabd3a7688f6fd85e0c8a2",
+        "rev": "4e5559cb797450d51938767a62a9fed7cbbbef98",
         "type": "github"
       },
       "original": {
