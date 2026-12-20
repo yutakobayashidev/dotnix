@@ -2121,11 +2121,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797184021,
-        "narHash": "sha256-VNzKQ4R2y9W7B8pM045rKjwQ3kspWwk3F2ORMGuGhLk=",
+        "lastModified": 1797455392,
+        "narHash": "sha256-xrkouB4BlXFEIQLV393ux2++Xeyx3my5LwbQsNPdFKw=",
         "owner": "1Password",
         "repo": "shell-plugins",
-        "rev": "877202a9e020a2e7b3f426c88e0a0fd94f06e895",
+        "rev": "337235f424f853f6d9d85bdab40b401ca3204f08",
         "type": "github"
       },
       "original": {
