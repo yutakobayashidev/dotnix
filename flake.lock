@@ -1239,11 +1239,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797800871,
-        "narHash": "sha256-N8Ef7rFDLbTtFvfzDa0DZInMDxD3QCFbgaqF0H5ZoQ4=",
+        "lastModified": 1797827212,
+        "narHash": "sha256-kH3yOaAsoMD9OuveGpuv0q1bkbr73Rfu18eJtKN04ws=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "7efc05327664156b696cdb570dfdc12d5cf43716",
+        "rev": "0514d242fe44cc40c30fc344e2084b05e8ec04fc",
         "type": "github"
       },
       "original": {
