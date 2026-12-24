@@ -5,8 +5,13 @@ import ../../lib/mkProfile.nix { inherit lib; } {
 
   nixos = {
     services.gnome.at-spi2-core.enable = lib.mkDefault true;
-    my.programs.handy.enable = lib.mkDefault true;
-    my.services.tailscale.configureResolver = lib.mkDefault true;
+    my = {
+      programs = {
+        handy.enable = lib.mkDefault true;
+        skydive-niri.enable = lib.mkDefault true;
+      };
+      services.tailscale.configureResolver = lib.mkDefault true;
+    };
   };
 
   home =
