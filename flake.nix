@@ -16,6 +16,10 @@
       url = "github:nakasyou/codex-transcribe";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    skydive-niri = {
+      url = "github:nakasyou/skydive-niri-and-not-niri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nani-translate-linux = {
       url = "git+https://git.yutakobayashi.com/yuta/nani-translate-linux";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -2362,6 +2362,7 @@
         "repiq": "repiq",
         "rustowl-flake": "rustowl-flake",
         "simple-nostr-relay": "simple-nostr-relay",
+        "skydive-niri": "skydive-niri",
         "sops-nix": "sops-nix",
         "starla": "starla",
         "streamcontroller": "streamcontroller",
@@ -2558,6 +2559,26 @@
       "original": {
         "owner": "yutakobayashidev",
         "repo": "simple-nostr-relay",
+        "type": "github"
+      }
+    },
+    "skydive-niri": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798105379,
+        "narHash": "sha256-gEovZpQBurddNKvPkGUEuJiMcNmX07TUX/axuNbKclA=",
+        "owner": "nakasyou",
+        "repo": "skydive-niri-and-not-niri",
+        "rev": "79dd51c8e0e4983b48eb1da12c825c676102327d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nakasyou",
+        "repo": "skydive-niri-and-not-niri",
         "type": "github"
       }
     },
