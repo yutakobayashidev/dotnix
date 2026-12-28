@@ -2569,11 +2569,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798105379,
-        "narHash": "sha256-gEovZpQBurddNKvPkGUEuJiMcNmX07TUX/axuNbKclA=",
+        "lastModified": 1798184053,
+        "narHash": "sha256-g+QcfopkrPmwmVdp60HrN/XDP7CMmudK4usz7SI60BU=",
         "owner": "nakasyou",
         "repo": "skydive-niri-and-not-niri",
-        "rev": "79dd51c8e0e4983b48eb1da12c825c676102327d",
+        "rev": "28331f7b0070ddd403a06732417e534a54f4f651",
         "type": "github"
       },
       "original": {
