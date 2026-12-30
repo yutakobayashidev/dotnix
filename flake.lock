@@ -1207,6 +1207,21 @@
         "type": "github"
       }
     },
+    "jail-nix": {
+      "locked": {
+        "lastModified": 1797799096,
+        "narHash": "sha256-tXIEupsqU8WvrsqpSAULnq6Z+GT84kPxWXkGTBsoT2g=",
+        "ref": "refs/heads/main",
+        "rev": "5e2e48e5217ded4e2ca139f9669731c391dabac6",
+        "revCount": 130,
+        "type": "git",
+        "url": "https://git.sr.ht/~alexdavid/jail.nix"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sr.ht/~alexdavid/jail.nix"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -2649,17 +2664,18 @@
           "streamcontroller",
           "git-hooks"
         ],
+        "jail-nix": "jail-nix",
         "nixpkgs": [
           "streamcontroller",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798197492,
-        "narHash": "sha256-kt+kYeJtICRksUxSnVgj2D+1HX6xii9dZjsUgIpGrms=",
+        "lastModified": 1798213724,
+        "narHash": "sha256-Rdy6zrjVvTDmI9I9g4E8oubbuuV8Upo0xpubr3JDDv0=",
         "owner": "Daaboulex",
         "repo": "nix-packaging-standard",
-        "rev": "c391856312ab111bcf8f4d45217939d75e53e28c",
+        "rev": "af248f7b9b2f77a642804ec2ec76eabd5a877608",
         "type": "github"
       },
       "original": {
@@ -2686,11 +2702,11 @@
         "std": "std"
       },
       "locked": {
-        "lastModified": 1798207183,
-        "narHash": "sha256-bok11OcrnwunUZixNcQs+vTEMwfE+cW2uDj7KeeSHSQ=",
+        "lastModified": 1798369589,
+        "narHash": "sha256-yE1Sw0e9U6eIQ0NXOC++mUkBLiTcGlT8AE1uj7j7Xrs=",
         "owner": "Daaboulex",
         "repo": "streamcontroller-nix",
-        "rev": "81944ec029ec20d1d0e83a718a74e0231ec3435e",
+        "rev": "36ac0c3250cb38bc9e285d348e8035a38bd63669",
         "type": "github"
       },
       "original": {
