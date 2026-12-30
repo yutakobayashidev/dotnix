@@ -1977,11 +1977,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "lastModified": 1798117420,
+        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
         "type": "github"
       },
       "original": {
@@ -2136,11 +2136,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797995860,
-        "narHash": "sha256-S8C97OWDKA8POtfzsbCBGW749v6YqilgFEf/uT0HSPw=",
+        "lastModified": 1798339766,
+        "narHash": "sha256-Ah1xniqhdGFnKKlVe7I9mJeE5K7yPbXcnQMliGLtVJQ=",
         "owner": "1Password",
         "repo": "shell-plugins",
-        "rev": "38bde9f6b8ff78dce89c800154aa8353cde57282",
+        "rev": "30f28a8915915d0ee9b8e0473023508d026c7691",
         "type": "github"
       },
       "original": {
