@@ -124,11 +124,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1798369356,
-        "narHash": "sha256-RokqPgL05Ld4y1XBNuHR9OrLE9aCbwBcwWlrvgN7Af8=",
+        "lastModified": 1798449737,
+        "narHash": "sha256-TheGqWa33p6z8qZWf/u8Sa5xtYeEANaak0bghU5hCcc=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "6fea37094f9df61b80e7b33815f81f86b252c36b",
+        "rev": "19a7723f15a03ccbfc6bece2704682e86ef6ffba",
         "type": "github"
       },
       "original": {
