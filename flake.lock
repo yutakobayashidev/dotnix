@@ -3017,11 +3017,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797767090,
-        "narHash": "sha256-cvr+JtetF9fws7tvKrBdjN49vGPxIMtEaNtpPIK9hww=",
+        "lastModified": 1798443235,
+        "narHash": "sha256-/0Wbn8+vPwyWsrlI+EUp33xktrXaHHlocLy1NzTarTE=",
         "owner": "nakasyou",
         "repo": "wayluse",
-        "rev": "e28ad083933b2e1dcf0aac6b9b351ad49ce7fb6c",
+        "rev": "18a76264f7397a37cddb6e4a9331ce5491962a44",
         "type": "github"
       },
       "original": {
