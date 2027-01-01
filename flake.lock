@@ -2117,11 +2117,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798413374,
-        "narHash": "sha256-Zjh7BYpMN8B/T1FxmeO+LZv9afwItavdblXuu48Htg4=",
+        "lastModified": 1798514253,
+        "narHash": "sha256-OQojHGrWIM1XldnP5CsQnRsQbFxN83gLbsRe8F+IZTE=",
         "owner": "yutakobayashidev",
         "repo": "nur-packages",
-        "rev": "47c7daa27511c5ad28f29140fd620f540dc200b3",
+        "rev": "e92adc613157151845c30d1355f6f44c45ef8602",
         "type": "github"
       },
       "original": {
