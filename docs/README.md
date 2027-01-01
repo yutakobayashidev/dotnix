@@ -10,6 +10,7 @@
 - [systems/X870-Steel-Legend-WiFi-WSL.md](systems/X870-Steel-Legend-WiFi-WSL.md) - NixOS-WSL installation guide
 - [systems/M2-MacBook-Air.md](systems/M2-MacBook-Air.md) - nix-darwin installation guide for macOS
 - [systems/Galaxy-S23FE.md](systems/Galaxy-S23FE.md) - nix-on-droid installation guide for Android
+- [systems/Muse.md](systems/Muse.md) - Nix and Home Manager on the VM of Meta's Muse agent
 
 ### Operations
 

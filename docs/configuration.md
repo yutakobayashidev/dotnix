@@ -13,6 +13,9 @@
 | M2 MacBook Air            | M2-MacBook-Air             | macOS laptop workstation         | macOS                  | aarch64-darwin | ◎      |
 | Galaxy S23 FE             | Galaxy-S23FE               | Android nix-on-droid environment | Android (nix-on-droid) | aarch64-linux  | △      |
 
+`homeConfigurations.muse` is a standalone Home Manager configuration for the
+[Muse VM](systems/Muse.md), which is not in the host table.
+
 ## NVIDIA driver deployment
 
 B450M-Pro4 and X870-Steel-Legend-WiFi enable `my.devices.nvidia.enable`.
@@ -119,7 +122,8 @@ flake-module.nix             # Host table and generated system outputs
 │   ├── common.nix               # Shared Home Manager glue
 │   ├── nixos/                   # NixOS Home Manager host config
 │   ├── darwin/                  # macOS Home Manager host config
-│   └── android/                 # nix-on-droid home hook
+│   ├── android/                 # nix-on-droid home hook
+│   └── muse/                    # Standalone Home Manager config and installer for the Muse VM
 ├── modules/
 │   ├── features/        # Application and system features grouped by purpose
 │   ├── profiles/        # Typed profile bundles with optional system-to-home cascade

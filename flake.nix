@@ -289,6 +289,7 @@
 
       imports = [
         ./flake-module.nix
+        ./homes/muse/flake-module.nix
         ./modules
         inputs.nix-topology.flakeModule
       ];
