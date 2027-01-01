@@ -10,6 +10,7 @@
 {
   imports = [
     ../common.nix
+    ../services/comin
     ../services/comfyui
     ../services/llm
     ../services/wivrn
