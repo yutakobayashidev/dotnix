@@ -6,7 +6,8 @@
 - [systems/B450M-Pro4.md](systems/B450M-Pro4.md) - NixOS installation guide
 - [systems/UM790Pro.md](systems/UM790Pro.md) - NixOS installation guide
 - [systems/ThinkPad-X1-Carbon-Gen13.md](systems/ThinkPad-X1-Carbon-Gen13.md) - NixOS dual-boot installation guide
-- [systems/X870-Steel-Legend-WiFi.md](systems/X870-Steel-Legend-WiFi.md) - NixOS-WSL installation guide
+- [systems/X870-Steel-Legend-WiFi.md](systems/X870-Steel-Legend-WiFi.md) - NixOS dual-boot installation guide
+- [systems/X870-Steel-Legend-WiFi-WSL.md](systems/X870-Steel-Legend-WiFi-WSL.md) - NixOS-WSL installation guide
 - [systems/M2-MacBook-Air.md](systems/M2-MacBook-Air.md) - nix-darwin installation guide for macOS
 - [systems/Galaxy-S23FE.md](systems/Galaxy-S23FE.md) - nix-on-droid installation guide for Android
 
