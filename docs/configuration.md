@@ -65,7 +65,8 @@ identifies Zotero 11 as the planned ESR 153 migration.
 ## Laptop configuration updates
 
 Comin uses manual build and deployment confirmation on the ThinkPad and M2
-MacBook Air. Servers retain automatic updates. The shared policy is in
+MacBook Air. B450M-Pro4, UM790-Pro, and X870-Steel-Legend-WiFi update
+automatically. The shared laptop policy is in
 `systems/shared/comin/laptop.nix`.
 
 Comin's standard desktop client sends progress notifications after login.

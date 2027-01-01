@@ -11,6 +11,7 @@ let
     "UM790-Pro"
     "B450M-Pro4"
     "M2-MacBook-Air"
+    "X870-Steel-Legend-WiFi"
   ];
   linuxMachines = inputs.self.outputs.nixosConfigurations;
   darwinMachines = inputs.self.outputs.darwinConfigurations;
