@@ -5,6 +5,7 @@ keys:
   - &oci-a1 age1g96vx3ghxfge06xkxrfcfwq607p4fp75xcg6efgz9mf87l2a7u5qk04rfw
   - &thinkpad-system age1j4vdcmfjt7ws5fwg4lgskyn0szfn63sj64023ed0u6cp52xzpv4qrrluc2
   - &thinkpad-home age18vhwvn7ra09rhdc3ex5scd6n96w3lvpv54sa2gvky7559exdhyus6gjmln
+  - &x870-system age12t9avlfhg9r50xfewjya2gnkl2m8x4x02umrgdlq4lfrdxwwn5mq7tfvtg
 
 creation_rules:
   - path_regex: ^secrets/beeper-mcp\.yaml$
@@ -79,6 +80,7 @@ creation_rules:
           - *oci-a1
           - *thinkpad-system
           - *thinkpad-home
+          - *x870-system
   - path_regex: systems/nixos/services/hermes-agent/(secrets\.yaml|auth\.json)$
     key_groups:
       - age:
