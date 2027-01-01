@@ -37,6 +37,7 @@
         alcom
         beatoraja
         blender
+        moonlight-qt
         nordvpn.cli
         osu-lazer-bin
         tetrio-desktop

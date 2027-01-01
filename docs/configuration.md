@@ -181,6 +181,9 @@ X870 enables StreamController through `my.programs.streamcontroller.enable`,
 using the `streamcontroller-nix` package and modules for USB access, autostart,
 and declarative pages. See [StreamController setup](streamcontroller.md).
 
+X870 streams games with Sunshine through `my.services.sunshine.enable`. See
+[game streaming](sunshine.md).
+
 ## Shell prompt
 
 Zsh uses Powerlevel10k with a transparent, two-line prompt and pastel colors.

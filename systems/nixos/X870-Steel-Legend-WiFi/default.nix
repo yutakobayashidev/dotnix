@@ -22,6 +22,7 @@
   dualboot.enable = true;
   my = {
     programs.streamcontroller.enable = true;
+    services.sunshine.enable = true;
     devices.nvidia.enable = true;
     system.impermanence.enable = true;
     profiles = {
