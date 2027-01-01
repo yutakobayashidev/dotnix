@@ -4,11 +4,10 @@ The CLI and server use OpenCode V2 (`llm-agents.opencode2`). Both `opencode`
 and `opencode2` run V2; the user service starts `opencode2 serve`.
 
 The shared configuration uses the built-in Ollama provider at
-`http://x870-stell-legend.tail29d068.ts.net:11434/v1`. OpenCode discovers models
+`http://x870-steel-legend-wifi.tail29d068.ts.net:11434/v1`. OpenCode discovers models
 from Ollama; no model list is duplicated in the client configuration. Steel
-Legend currently declares an empty `loadModels` list with `syncModels = true`.
-Add models to `systems/nixos/services/llm/default.nix` before using inference;
-model synchronization removes models that are not declared there. Ollama's
+Legend declares its models in `systems/nixos/services/llm/default.nix` with
+`syncModels = true`, which removes models that are not declared there. Ollama's
 port remains closed on untrusted interfaces, with access through Tailscale.
 
 UM790-Pro runs the Home Manager `opencode-web.service` on its Tailscale address
