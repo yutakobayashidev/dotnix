@@ -1,10 +1,9 @@
 _:
 
 let
-  # Replace both placeholders with the PARTUUIDs read on the target machine.
-  # Until then disko fails because the devices do not exist.
-  espPart = "/dev/disk/by-partuuid/REPLACE-WITH-ESP-PARTUUID";
-  nixosPart = "/dev/disk/by-partuuid/REPLACE-WITH-NIXOS-PARTUUID";
+  # Dedicated ESP: the Windows ESP is only 100 MiB.
+  espPart = "/dev/disk/by-partuuid/a4a1f1b6-8ad7-4217-9dd9-0bb32cad94ea";
+  nixosPart = "/dev/disk/by-partuuid/acc2b296-0218-40f2-abe7-b6395bffbf22";
 
   btrfsMountOptions = [
     "compress=zstd:1"
