@@ -1,82 +1,208 @@
-# X870 Steel Legend WiFi WSL Installation Guide
+# X870 Steel Legend WiFi (NixOS) Installation Guide
 
-## Prerequisites
+This host dual-boots Windows and NixOS with the same layout as [ThinkPad-X1-Carbon-Gen13](ThinkPad-X1-Carbon-Gen13.md): an EFI System Partition (ESP), a dedicated LUKS partition, Btrfs subvolumes, and impermanence. Disko does not manage the GPT partition table for this host.
 
-- Use the Microsoft Store version of WSL on Windows 10 or 11.
-- Prefer WSL 2.4.4 or later so `.wsl` files can be installed directly.
+For NixOS inside Windows, see [X870-Steel-Legend-WiFi-WSL](X870-Steel-Legend-WiFi-WSL.md).
 
-## Install NixOS-WSL
+## Before You Start
 
-1. Enable WSL from PowerShell:
+- Back up important Windows data.
+- Save the BitLocker recovery key if `manage-bde -status` reports protection on any drive, then suspend protection before changing firmware settings.
+- Prepare the [custom NixOS installer ISO](../installer-iso.md) on a USB drive.
+- Choose a strong LUKS passphrase.
+- Keep UM790-Pro available. It can decrypt `secrets/default.yaml` and is used to push configuration changes.
 
-   ```powershell
-   wsl --install --no-distribution
-   ```
+> [!WARNING]
+> Disko runs `luksFormat` on the NixOS partition whenever it is not already LUKS. It does not check for an existing filesystem, and `destroy = false` does not prevent this. A PARTUUID that points at a Windows partition destroys that partition.
 
-2. Download the latest `nixos.wsl` release from `nix-community/NixOS-WSL`.
+## 1. Prepare Partitions in Windows
 
-3. Install the downloaded image.
+Turn off Fast Startup from an administrator PowerShell session. It leaves NTFS volumes in a hibernated state, which is unsafe to write to from NixOS:
 
-   For WSL 2.4.4 or later, either double-click the `.wsl` file or run:
+```powershell
+powercfg /h off
+```
 
-   ```powershell
-   wsl --install --from-file .\nixos.wsl
-   ```
+List the disks and partitions:
 
-   For older WSL versions, import it manually:
+```powershell
+Get-Disk | Format-Table Number, FriendlyName, SerialNumber, PartitionStyle, Size
+Get-Partition |
+  Select-Object DiskNumber, PartitionNumber, DriveLetter, Type, GptType, Guid,
+    @{Name="SizeMiB"; Expression={[math]::Round($_.Size / 1MB)}} |
+  Format-Table -AutoSize
+```
 
-   ```powershell
-   wsl --import NixOS $env:USERPROFILE\NixOS .\nixos.wsl --version 2
-   ```
+Use Disk Management to shrink a Windows volume, or choose unallocated space on another GPT disk.
 
-4. Start the distro:
+Then choose the ESP by the size of the existing Windows ESP:
 
-   ```powershell
-   wsl -d NixOS
-   ```
+- **500 MiB or larger**: share it, as on the ThinkPad.
+- **Smaller**: create a separate 1 GiB ESP for NixOS. Windows Setup commonly creates a 100 MiB ESP, which is too small to rely on for several NixOS kernels and initrds.
 
-## Post-Install
+To create the separate ESP, replace `<N>` with the disk that has the unallocated space. Do not run `clean` or `format`:
 
-1. Set a password for the default user:
+```text
+diskpart
+list disk
+select disk <N>
+create partition efi size=1024
+exit
+```
+
+Create the NixOS partition in the remaining space with Disk Management. Select **Do not format this volume** and do not assign a drive letter.
+
+Run the `Get-Partition` command again and record the `Guid` of the ESP to use and of the NixOS partition. Use `Guid`, not `GptType`.
+
+## 2. Set the PARTUUIDs
+
+On UM790-Pro, replace both placeholders in `systems/nixos/X870-Steel-Legend-WiFi/disko.nix`, using lowercase GUIDs without braces. Commit and push the change.
+
+```nix
+espPart = "/dev/disk/by-partuuid/<ESP_PARTUUID>";
+nixosPart = "/dev/disk/by-partuuid/<NIXOS_PARTUUID>";
+```
+
+## 3. Boot the Installer
+
+Disable Secure Boot in UEFI, then boot the installer USB in UEFI mode. Wired networking uses DHCP. For Wi-Fi:
+
+```sh
+nmcli device wifi connect <SSID> --ask
+```
+
+Optionally run `passwd` and continue from another machine with `ssh root@<IP>`.
+
+```sh
+git clone https://github.com/yutakobayashidev/dotnix.git
+cd dotnix
+```
+
+Verify that both paths resolve to the intended partitions:
+
+```sh
+DISKO=systems/nixos/X870-Steel-Legend-WiFi/disko.nix
+grep -o '/dev/disk/by-partuuid/[^"]*' "$DISKO" | xargs -n1 readlink -f
+lsblk -o NAME,SIZE,MODEL,FSTYPE,PARTTYPENAME,PARTUUID
+```
+
+Continue only if all of these hold:
+
+- The first path is the ESP. `FSTYPE` is `vfat` for the shared ESP, or empty for the new one.
+- The second path is the NixOS partition. Its size matches and its `FSTYPE` is empty.
+
+## 4. Create the LUKS Password File
+
+`/tmp/luks-password` is an explicit exception to the repository's secret-storage rule. It exists only in the installer environment.
+
+```sh
+read -r -s -p "Enter LUKS passphrase: " LUKS_PASS
+(umask 077; printf '%s' "$LUKS_PASS" > /tmp/luks-password)
+unset LUKS_PASS
+```
+
+## 5. Format and Mount
+
+Run only `format,mount`. Do not add `destroy`.
+
+```sh
+disko --mode format,mount ./systems/nixos/X870-Steel-Legend-WiFi/disko.nix
+findmnt -R /mnt
+cryptsetup status cryptroot
+```
+
+Disko keeps an ESP that already has a filesystem and formats a blank one as FAT. Confirm that `/mnt`, `/mnt/boot`, `/mnt/home`, `/mnt/nix`, `/mnt/persist`, and `/mnt/var/log` are mounted.
+
+## 6. Register the SOPS Identity
+
+Generate the SSH host key in its final location and print its age recipient:
+
+```sh
+install -d -m 700 /mnt/persist/etc/ssh
+ssh-keygen -t ed25519 -N "" -f /mnt/persist/etc/ssh/ssh_host_ed25519_key
+ssh-to-age < /mnt/persist/etc/ssh/ssh_host_ed25519_key.pub
+```
+
+On UM790-Pro:
+
+1. Add the `age1...` value to `keys` in `.sops.yaml` as `&x870-system`.
+2. Add `*x870-system` to the `^secrets/.*$` creation rule.
+3. Run `sops updatekeys secrets/default.yaml`.
+4. Commit and push `.sops.yaml` and `secrets/default.yaml`.
+
+Back on the installer, pull the change and verify decryption without writing plaintext:
+
+```sh
+git pull
+SOPS_AGE_KEY_CMD='ssh-to-age -private-key -i /mnt/persist/etc/ssh/ssh_host_ed25519_key' \
+  sops --decrypt secrets/default.yaml >/dev/null && echo OK
+```
+
+## 7. Install NixOS
+
+The initial configuration uses systemd-boot and leaves Lanzaboote disabled. `accept-flake-config` enables the binary caches declared in `flake.nix`, including the one for the CachyOS kernel.
+
+```sh
+ulimit -n 65536
+nixos-install \
+  --flake .#X870-Steel-Legend-WiFi \
+  --no-root-passwd \
+  --option accept-flake-config true
+```
+
+The login password is declared in `systems/nixos/common.nix`.
+
+Remove the password file and reboot:
+
+```sh
+rm /tmp/luks-password
+swapoff /mnt/.swapvol/swapfile 2>/dev/null || true
+umount -R /mnt
+reboot
+```
+
+Confirm that both NixOS and Windows boot. systemd-boot lists Windows only when they share an ESP. With a separate ESP, select Windows Boot Manager from the UEFI boot menu.
+
+[Tailnet Lock](../tailnet-lock.md) blocks a new node until a signing node approves it. Run `tailscale lock` on the X870 to show its node key, then sign it on UM790-Pro:
+
+```sh
+sudo tailscale lock sign nodekey:<X870_NODE_KEY>
+```
+
+## 8. Enable Secure Boot After the First Boot
+
+Start only after both systems boot with Secure Boot disabled. Suspend BitLocker first if it is enabled.
+
+1. Create the signing keys on NixOS. `/var/lib` is persistent:
 
    ```sh
-   passwd
+   sudo sh -c 'umask 077; nix shell nixpkgs#sbctl -c sbctl create-keys'
    ```
 
-2. Update channels once so `nixos-rebuild` works normally:
+   Back up `/var/lib/sbctl` to an encrypted external volume.
+
+2. Set `ext.security.secureboot.enable = true;` in `systems/nixos/X870-Steel-Legend-WiFi/default.nix`, then apply and verify:
 
    ```sh
-   sudo nix-channel --update
+   sudo nixos-rebuild switch --flake .#X870-Steel-Legend-WiFi
+   sudo sbctl verify
    ```
 
-3. Optionally make NixOS the default WSL distro:
+3. In the UEFI Secure Boot settings, put the firmware into Setup Mode by removing the Platform Key (PK). Keep the Forbidden Signature Database (`dbx`). Menu names depend on the firmware version.
 
-   ```powershell
-   wsl -s NixOS
-   ```
-
-## Apply This Repository
-
-1. Clone this repository inside the NixOS-WSL environment:
+4. Boot NixOS and enroll the keys. Keep `--microsoft`: Windows and the graphics card's firmware depend on Microsoft's signatures.
 
    ```sh
-   mkdir -p ~/ghq/github.com/yutakobayashidev
-   nix shell nixpkgs#git -c git clone https://github.com/yutakobayashidev/dotnix.git ~/ghq/github.com/yutakobayashidev/dotnix
-   cd ~/ghq/github.com/yutakobayashidev/dotnix
+   sudo sbctl status
+   sudo sbctl enroll-keys --microsoft
    ```
 
-2. Apply the host configuration:
+   If the EFI variables are reported as immutable, follow the [ThinkPad instructions](ThinkPad-X1-Carbon-Gen13.md#7-enable-secure-boot-after-the-first-boot).
 
-   ```sh
-   sudo nixos-rebuild switch --flake .#X870-Steel-Legend-WiFi-WSL
-   ```
+5. Enable Secure Boot in UEFI, then verify both systems. Use `bootctl status` and `sudo sbctl status` on NixOS, and `Confirm-SecureBootUEFI` in an administrator PowerShell session on Windows. Resume BitLocker if it was suspended.
 
-3. This host config also installs `xdg-open` and registers a local `file-protocol-handler.desktop` entry so WSL can forward browser opens to the Windows default browser.
+## Maintenance
 
-   ```sh
-   xdg-open https://example.com
-   ```
+The root filesystem is reset on every boot. See [Impermanence](ThinkPad-X1-Carbon-Gen13.md#impermanence) for the persistent paths.
 
-   This also lets commands such as `gh auth login` open `https://github.com/login/device` in the Windows browser.
-
-4. If you want `nix run .#build` and `nix run .#switch` to work on this machine, make sure the runtime hostname is `X870-Steel-Legend-WiFi-WSL`.
+Use only disko's `mount` mode on an existing installation. Do not run `format` again unless reinstalling.

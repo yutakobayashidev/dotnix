@@ -1,7 +1,8 @@
 {
+  config,
+  inputs,
   lib,
   modulesPath,
-  config,
   pkgs,
   ...
 }:
@@ -14,12 +15,15 @@
     ../services/wivrn
     (modulesPath + "/installer/scan/not-detected.nix")
     ../desktop.nix
+    inputs.disko.nixosModules.disko
+    ./disko.nix
   ];
 
   dualboot.enable = true;
   my = {
     programs.streamcontroller.enable = true;
     devices.nvidia.enable = true;
+    system.impermanence.enable = true;
     profiles = {
       base.enable = true;
       communication.enable = true;
@@ -31,10 +35,15 @@
     };
   };
 
-  ext.security.secureboot.enable = true;
+  # Keep Lanzaboote off until NixOS and Windows both boot and the sbctl keys exist.
+  # See docs/systems/X870-Steel-Legend-WiFi.md.
+  ext.security.secureboot.enable = false;
 
   boot = {
-    loader.efi.canTouchEfiVariables = true;
+    loader = {
+      efi.canTouchEfiVariables = true;
+      systemd-boot.enable = !config.ext.security.secureboot.enable;
+    };
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
     initrd = {
       availableKernelModules = [
@@ -56,22 +65,6 @@
     extraModulePackages = [ ];
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-label/nixos";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-label/boot";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
-
-  swapDevices = [ ];
-
   networking = {
     hostName = "X870-Steel-Legend-WiFi";
     useDHCP = lib.mkDefault true;
@@ -82,6 +75,13 @@
     # Remote OpenCode clients connect through the trusted tailscale0 interface.
     # Keep openFirewall disabled so port 11434 is not exposed on other interfaces.
     ollama.host = "0.0.0.0";
+
+    openssh.hostKeys = [
+      {
+        path = "/persist/etc/ssh/ssh_host_ed25519_key";
+        type = "ed25519";
+      }
+    ];
 
     prometheus.exporters.node = {
       enable = true;
@@ -105,11 +105,17 @@
 
   programs.alvr.enable = true;
 
+  sops.age = {
+    keyFile = lib.mkForce "/persist/var/lib/sops-nix/key.txt";
+    sshKeyPaths = lib.mkForce (map (key: key.path) config.services.openssh.hostKeys);
+    generateKey = true;
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware = {
     enableRedistributableFirmware = true;
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   };
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "27.05";
 }
