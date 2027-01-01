@@ -2025,11 +2025,11 @@
     },
     "nixtopsy": {
       "locked": {
-        "lastModified": 1797866617,
-        "narHash": "sha256-tiXwaUCEQk5SMnH+iBC1tOvum9XJfRTPTqHGCgiB6ts=",
+        "lastModified": 1798524801,
+        "narHash": "sha256-Ls4rucriAUdrIsfaWaw8+zwqkHWuspTTPiRyLUjscG0=",
         "owner": "amaanq",
         "repo": "nixtopsy",
-        "rev": "5ffc6b241a98ecdc6942a54850e4102078f2b1d5",
+        "rev": "f35dae6706a265d15d64934dde45516d61afa055",
         "type": "github"
       },
       "original": {
