@@ -50,13 +50,15 @@ create partition efi size=1024
 exit
 ```
 
+If Windows cannot shrink the volume far enough, run `chkdsk C: /f`, restart twice, and try again. If it still cannot, shrink NTFS with `ntfsresize` from the installer: run it with `--no-action` first, shrink the filesystem, and only then shrink the partition with `sfdisk`. Never make the partition smaller than the filesystem.
+
 Create the NixOS partition in the remaining space with Disk Management. Select **Do not format this volume** and do not assign a drive letter.
 
 Run the `Get-Partition` command again and record the `Guid` of the ESP to use and of the NixOS partition. Use `Guid`, not `GptType`.
 
 ## 2. Set the PARTUUIDs
 
-On UM790-Pro, replace both placeholders in `systems/nixos/X870-Steel-Legend-WiFi/disko.nix`, using lowercase GUIDs without braces. Commit and push the change.
+`systems/nixos/X870-Steel-Legend-WiFi/disko.nix` contains the PARTUUIDs of the current disk. If the partitions were recreated, replace both on UM790-Pro, using lowercase GUIDs without braces. Commit and push the change.
 
 ```nix
 espPart = "/dev/disk/by-partuuid/<ESP_PARTUUID>";
@@ -163,11 +165,13 @@ reboot
 
 Confirm that both NixOS and Windows boot. systemd-boot lists Windows only when they share an ESP. With a separate ESP, select Windows Boot Manager from the UEFI boot menu.
 
-[Tailnet Lock](../tailnet-lock.md) blocks a new node until a signing node approves it. Run `tailscale lock` on the X870 to show its node key, then sign it on UM790-Pro:
+If `tailscaled-autoconnect` fails with `API key does not exist`, the enrollment key in SOPS has expired. Enroll the node through the browser instead:
 
 ```sh
-sudo tailscale lock sign nodekey:<X870_NODE_KEY>
+sudo tailscale up --ssh
 ```
+
+[Tailnet Lock](../tailnet-lock.md) then blocks a new node until a signing node approves it. Run `tailscale lock status` on the X870 and execute the `tailscale lock sign` command it prints on UM790-Pro with `sudo`.
 
 ## 8. Enable Secure Boot After the First Boot
 
