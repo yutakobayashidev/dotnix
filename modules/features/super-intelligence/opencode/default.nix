@@ -131,7 +131,7 @@ _:
           };
         };
         providers = {
-          ollama.settings.baseURL = "http://x870-stell-legend.tail29d068.ts.net:11434/v1";
+          ollama.settings.baseURL = "http://x870-steel-legend-wifi.tail29d068.ts.net:11434/v1";
           openrouter = {
             env = [
               "OPENROUTER_API_KEY"
