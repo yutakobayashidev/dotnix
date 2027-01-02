@@ -210,7 +210,7 @@ _:
               };
 
               Service = {
-                ExecStart = "${discrawl} tail --repair-every ${cfg.systemd.repairEvery}";
+                ExecStart = "${discrawl} tail --with-embeddings --repair-every ${cfg.systemd.repairEvery}";
                 Restart = "always";
                 RestartSec = "30s";
                 WorkingDirectory = "%h";
