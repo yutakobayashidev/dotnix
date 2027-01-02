@@ -1274,11 +1274,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785841051,
-        "narHash": "sha256-a2i2YmeLCb0Q9s1y7BKYXfue8Vk3w1WcVcmt4+v+uX8=",
+        "lastModified": 1798439617,
+        "narHash": "sha256-lPW9oElkCdUMBVqp8OswMoFhBqIyEWQObqVr8s7lMVQ=",
         "owner": "nakasyou",
         "repo": "local-mcp",
-        "rev": "21025d048f54cc9f948c26ac42fa36183dc453c2",
+        "rev": "92ff9bc8026276a8a258f7a7f9ece444f2871e6c",
         "type": "github"
       },
       "original": {
