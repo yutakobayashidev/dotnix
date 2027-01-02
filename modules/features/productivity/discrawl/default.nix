@@ -52,8 +52,8 @@ _:
           embeddings = {
             enabled = true;
             provider = "openai_compatible";
-            model = "text-embedding-bge-m3";
-            base_url = "http://x870-stell-legend.tail29d068.ts.net:1234/v1";
+            model = "embeddinggemma:300m";
+            base_url = "http://x870-steel-legend-wifi.tail29d068.ts.net:11434/v1";
             api_key_env = "OPENAI_API_KEY";
             batch_size = 64;
             max_input_chars = 12000;
@@ -112,7 +112,13 @@ _:
         trap '${lib.getExe' pkgs.systemd "systemctl"} --user start discrawl-tail.service || true' EXIT
 
         ${discrawl} sync --with-embeddings --with-members --all-channels
-        ${discrawl} embed --limit 10000
+        # X870 is not always on. Running embed while it is unreachable marks
+        # messages as failed after three attempts, and they are not retried.
+        if ${lib.getExe pkgs.curl} --silent --fail --output /dev/null --connect-timeout 3 --max-time 10 ${lib.escapeShellArg "${settings.search.embeddings.base_url}/models"}; then
+          ${discrawl} embed --limit 10000
+        else
+          echo "Embedding endpoint is unreachable; skipping embed."
+        fi
         ${discrawl} publish --push
       '';
     in
